@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "WebFlow Control",
+  "version": "0.1.0",
+  "description": "Manage browser proxy profiles and switch between System, Direct, and Global.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "webflow-control@evan-windproof",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["storage", "proxy", "webRequest"],
+  "optional_host_permissions": ["<all_urls>"],
+  "background": { "scripts": ["background/background.js"], "type": "module" },
+  "action": {
+    "default_title": "WebFlow Control",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "32": "icons/icon-32.png", "64": "icons/icon-64.png" }
+  },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "icons": { "32": "icons/icon-32.png", "64": "icons/icon-64.png", "128": "icons/icon-128.png" }
+}

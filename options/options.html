@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Settings · WebFlow Control</title>
+  <link rel="stylesheet" href="../ui/base.css">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <img src="../icons/icon-32.png" alt="">
+      <div><h1>WebFlow Control</h1><p class="muted">Settings</p></div>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="list-heading">
+        <h2 id="list-heading">Proxy nodes</h2>
+        <p class="muted">Global mode uses the selected node.</p>
+        <p id="empty" class="empty" hidden>No proxy nodes yet.</p>
+        <fieldset id="nodes" disabled>
+          <legend class="visually-hidden">Default proxy node</legend>
+          <ul id="list"></ul>
+        </fieldset>
+      </section>
+      <section class="panel" aria-labelledby="form-heading">
+        <h2 id="form-heading">Add a node</h2>
+        <form id="editor">
+          <fieldset id="fields" disabled>
+            <label>Name<input name="name" required maxlength="80" placeholder="Office proxy"></label>
+            <div class="pair">
+              <label>Protocol<select name="type">
+                <option value="http">HTTP</option>
+                <option value="https">HTTPS</option>
+                <option value="socks5">SOCKS5</option>
+              </select></label>
+              <label>Port<input name="port" required inputmode="numeric" placeholder="8080"></label>
+            </div>
+            <label>Server<input name="host" required spellcheck="false" placeholder="proxy.example.com"></label>
+            <div class="actions">
+              <button type="submit" class="primary" id="save">Add node</button>
+              <button type="button" id="cancel" hidden>Cancel edit</button>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+    </div>
+    <p id="feedback" role="status"></p>
+    <footer class="muted">WebFlow Control <span id="version"></span> · Proxy profiles are stored on this browser.</footer>
+  </main>
+</body>
+</html>

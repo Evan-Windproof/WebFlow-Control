@@ -1,0 +1,12 @@
+body { width: 340px; max-width: 100vw; padding: 1rem; }
+main { display: grid; gap: .75rem; margin-top: .85rem; }
+#status { color: var(--accent); font-weight: 700; display: flex; gap: .5rem; align-items: baseline; }
+#status::before { content: ""; inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: currentColor; flex: none; }
+#status[data-tone="warning"], #detail { color: var(--warn); }
+#scope, #detail { font-size: .88rem; }
+#detail:not(:empty) { margin-top: .45rem; }
+dl { margin: .8rem 0; display: grid; gap: .45rem; }
+dl div { display: grid; grid-template-columns: 6.5rem minmax(0,1fr); gap: .5rem; }
+dt { color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; }
+.modes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .35rem; }

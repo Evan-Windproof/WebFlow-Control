@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WebFlow Control</title>
+  <link rel="stylesheet" href="../ui/base.css">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header class="brand"><img src="../icons/icon-32.png" alt=""><h1>WebFlow Control</h1></header>
+  <main>
+    <section class="panel" aria-label="Current proxy status">
+      <p id="status" role="status">Reading browser settings…</p>
+      <dl>
+        <div><dt>Selected mode</dt><dd id="mode">—</dd></div>
+        <div><dt>Selected node</dt><dd id="node">—</dd></div>
+      </dl>
+      <p id="scope" class="muted"></p>
+      <p id="detail" role="status"></p>
+    </section>
+    <div class="modes" role="group" aria-label="Proxy mode">
+      <button type="button" data-mode="system" aria-pressed="false" disabled>System</button>
+      <button type="button" data-mode="direct" aria-pressed="false" disabled>Direct</button>
+      <button type="button" data-mode="global" aria-pressed="false" disabled>Global</button>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <button id="settings" type="button">Open settings</button>
+  </main>
+</body>
+</html>
