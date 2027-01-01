@@ -1,3 +1,4 @@
+const EXPECTED_HELPER = "1.0.0";
 const HOST = "webflow_helper";
 
 export function nativeHelper(runtime) {
@@ -5,6 +6,7 @@ export function nativeHelper(runtime) {
   let sequence = 0;
   let route = null;
   let revision = null;
+  let verified = false;
   let desired = null;
   let queue = Promise.resolve();
   let state = { connection: "idle", running: false, synchronized: false, version: null, error: null };
@@ -12,14 +14,37 @@ export function nativeHelper(runtime) {
   function invalidate(error) {
     route = null;
     revision = null;
+    verified = false;
     state = { ...state, connection: "unavailable", running: false, synchronized: false, error };
+  }
+  function disconnect(error, notify = true) {
+    const connection = port;
+    port = null;
+    if (notify) connection?.disconnect();
+    invalidate(error);
+    for (const request of waiting.values()) {
+      clearTimeout(request.timer);
+      request.reject(new Error(error ?? "native_disconnected"));
+    }
+    waiting.clear();
+  }
+  function checkVersion(reply) {
+    const version = typeof reply?.version === "string" && /^\d+\.\d+\.\d+$/.test(reply.version)
+      ? reply.version : "unknown";
+    if (!version.startsWith("1.")) {
+      state = { ...state, version };
+      const error = `helper_version_mismatch:${version}:${EXPECTED_HELPER}`;
+      disconnect(error);
+      throw new Error(error);
+    }
+    verified = true;
   }
   function rpc(action, fields = {}) {
     if (!port) {
       const connected = runtime.connectNative(HOST);
       port = connected;
       connected.onMessage.addListener(reply => {
-        if (port !== connected) return;
+        if (port !== connected || !reply || typeof reply.ok !== "boolean") return;
         const request = waiting.get(reply.id);
         if (!request) return;
         waiting.delete(reply.id);
@@ -28,30 +53,18 @@ export function nativeHelper(runtime) {
       });
       connected.onDisconnect.addListener(() => {
         if (port !== connected) return;
-        port = null;
-        invalidate("native_disconnected_or_not_installed");
-        for (const request of waiting.values()) {
-          clearTimeout(request.timer);
-          request.reject(new Error(state.error));
-        }
-        waiting.clear();
+        disconnect("native_disconnected_or_not_installed", false);
       });
     }
     return new Promise((resolve, reject) => {
       const id = ++sequence;
       const timer = setTimeout(() => {
-        waiting.delete(id);
-        port?.disconnect();
-        invalidate("native_timeout");
-        reject(new Error(state.error));
+        disconnect("native_timeout");
       }, 12000);
       waiting.set(id, { resolve, reject, timer });
       try { port.postMessage({ id, action, ...fields }); }
       catch {
-        clearTimeout(timer);
-        waiting.delete(id);
-        invalidate("native_send_failed");
-        reject(new Error(state.error));
+        disconnect("native_send_failed");
       }
     });
   }
@@ -62,6 +75,7 @@ export function nativeHelper(runtime) {
     return job;
   }
   function consume(reply) {
+    checkVersion(reply);
     const valid = Number.isInteger(reply.port) && reply.port > 0 && reply.port <= 65535 &&
       typeof reply.authorization === "string" && /^Basic [A-Za-z0-9+/=]+$/.test(reply.authorization);
     route = valid && revision && reply.revision === revision && revision === desired?.revision
@@ -87,19 +101,7 @@ export function nativeHelper(runtime) {
   return {
     state: () => state,
     route: () => route,
-    close() {
-      if (port) {
-        const connection = port;
-        connection.disconnect();
-        port = null;
-        for (const request of waiting.values()) {
-          clearTimeout(request.timer);
-          request.reject(new Error("native_disconnected"));
-        }
-        waiting.clear();
-      }
-      invalidate(null);
-    },
+    close: () => disconnect(null),
     configure(mappings) {
       route = null;
       state = { ...state, synchronized: false };
@@ -109,6 +111,7 @@ export function nativeHelper(runtime) {
     },
     control(action) {
       return run(async () => {
+        if (!verified && action === "stop") consume(await rpc("status"));
         const reply = await rpc(action === "start" ? "status" : action);
         consume(reply);
         if (!reply.ok) throw new Error(reply.error);
@@ -126,6 +129,7 @@ export function nativeHelper(runtime) {
     test(fields) {
       return run(async () => {
         if (fields.proxyType === "map" && !route) throw new Error("Start and synchronize the Helper first.");
+        if (!verified) consume(await rpc("status"));
         const result = await rpc("test", fields);
         consume(result);
         return { ok: result.ok, status: result.status ?? null, elapsedMs: result.elapsedMs ?? 0,

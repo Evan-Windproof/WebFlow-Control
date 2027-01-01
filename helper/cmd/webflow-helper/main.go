@@ -19,7 +19,7 @@ import (
 	"webflow-control/helper/internal/proxy"
 )
 
-const version = "0.3.0"
+const version = "1.0.0"
 
 type command struct {
 	ID        int             `json:"id"`

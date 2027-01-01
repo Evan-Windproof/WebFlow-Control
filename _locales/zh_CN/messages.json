@@ -1,0 +1,1022 @@
+{
+  "m_manage_proxy_profiles_network_rules__1eg8t9c": {
+    "message": "管理代理节点、网络规则和本地域名映射。"
+  },
+  "m_settings_webflow_control_g1o6xu": {
+    "message": "设置 · WebFlow Control"
+  },
+  "m_settings_ktdb8o": {
+    "message": "设置"
+  },
+  "m_settings_sections_htmx84": {
+    "message": "设置导航"
+  },
+  "m_current_proxy_status_1o6ud7k": {
+    "message": "当前代理状态"
+  },
+  "m_reading_browser_settings_uxjjsu": {
+    "message": "正在读取浏览器设置…"
+  },
+  "m_selected_mode_1pwaslb": {
+    "message": "所选模式"
+  },
+  "m_selected_node_7x3qu0": {
+    "message": "所选节点"
+  },
+  "m_proxy_mode_2a0yvy": {
+    "message": "代理模式"
+  },
+  "m_system_13qbhrw": {
+    "message": "系统"
+  },
+  "m_direct_yefnp8": {
+    "message": "直连"
+  },
+  "m_global_rrldxq": {
+    "message": "全局"
+  },
+  "m_rule_yi4uer": {
+    "message": "规则"
+  },
+  "m_open_settings_5bx4nq": {
+    "message": "打开设置"
+  },
+  "m_proxy_nodes_1lp1phq": {
+    "message": "代理节点"
+  },
+  "m_proxy_nodes_1ygqqpa": {
+    "message": "代理节点"
+  },
+  "m_rules_igop6o": {
+    "message": "规则"
+  },
+  "m_hosts_1llpl10": {
+    "message": "域名映射"
+  },
+  "m_rule_tester_9fzjay": {
+    "message": "规则测试器"
+  },
+  "m_network_logs_8foaus": {
+    "message": "网络日志"
+  },
+  "m_configuration_7beqft": {
+    "message": "配置管理"
+  },
+  "m_diagnostics_1stxhg7": {
+    "message": "诊断"
+  },
+  "m_global_mode_uses_the_selected_node_g7zvpj": {
+    "message": "全局模式使用所选节点。"
+  },
+  "m_no_proxy_nodes_yet_1v6j1x": {
+    "message": "暂无代理节点。"
+  },
+  "m_default_proxy_node_1jsgxvi": {
+    "message": "默认代理节点"
+  },
+  "m_add_a_node_gxynu5": {
+    "message": "添加节点"
+  },
+  "m_name_4el6o6": {
+    "message": "名称"
+  },
+  "m_office_proxy_ky2gcd": {
+    "message": "办公代理"
+  },
+  "m_protocol_kmlgb9": {
+    "message": "协议"
+  },
+  "m_port_1qx5adi": {
+    "message": "端口"
+  },
+  "m_server_ud9alu": {
+    "message": "服务器"
+  },
+  "m_add_node_15qglco": {
+    "message": "添加节点"
+  },
+  "m_cancel_edit_fxkdyt": {
+    "message": "取消编辑"
+  },
+  "m_test_connection_1ghd2fr": {
+    "message": "连接测试"
+  },
+  "m_proxy_or_mapping_7cnjly": {
+    "message": "代理或映射"
+  },
+  "m_test_url_1jqnfnc": {
+    "message": "测试网址"
+  },
+  "m_run_connection_test_xpf08m": {
+    "message": "开始连接测试"
+  },
+  "m_sends_one_request_to_the_url_you_ent_1cc0kxw": {
+    "message": "通过所选路径向输入的网址发送一次请求。需要 Helper。"
+  },
+  "m_rule_mode_applies_the_first_enabled__1v7f950": {
+    "message": "规则模式从上到下应用首条已启用且匹配的规则。"
+  },
+  "m_search_rules_1s43vgy": {
+    "message": "搜索规则"
+  },
+  "m_name_match_action_or_node_15rpfjo": {
+    "message": "名称、匹配值、操作或节点"
+  },
+  "m_rules_in_priority_order_1mo86bp": {
+    "message": "按优先级排列的规则"
+  },
+  "m_add_a_rule_10wminn": {
+    "message": "添加规则"
+  },
+  "m_match_type_3h4h6a": {
+    "message": "匹配类型"
+  },
+  "m_match_value_1kqovzf": {
+    "message": "匹配值"
+  },
+  "m_action_2wk0tb": {
+    "message": "操作"
+  },
+  "m_proxy_node_rs9bu1": {
+    "message": "代理节点"
+  },
+  "m_mapping_1bwkf1h": {
+    "message": "映射"
+  },
+  "m_enabled_17fi4vy": {
+    "message": "已启用"
+  },
+  "m_save_rule_3w27hi": {
+    "message": "保存规则"
+  },
+  "m_default_action_5wio6w": {
+    "message": "默认操作"
+  },
+  "m_save_default_km71o5": {
+    "message": "保存默认值"
+  },
+  "m_use_these_mappings_from_exact_domain_16xulae": {
+    "message": "在精确匹配的 DOMAIN → MAP 规则中使用这些映射。"
+  },
+  "m_search_mappings_19sdv04": {
+    "message": "搜索映射"
+  },
+  "m_add_a_mapping_1je2kh1": {
+    "message": "添加映射"
+  },
+  "m_domain_1gqyxox": {
+    "message": "域名"
+  },
+  "m_target_ip_bkvvt": {
+    "message": "目标 IP"
+  },
+  "m_target_port_optional_xig5ou": {
+    "message": "目标端口（选填）"
+  },
+  "m_80_or_443_by_protocol_1cmpyi4": {
+    "message": "按协议使用 80 或 443"
+  },
+  "m_save_mapping_yk95pi": {
+    "message": "保存映射"
+  },
+  "m_cancel_ew9em3": {
+    "message": "取消"
+  },
+  "m_domain_ip_address_or_url_ho4bnc": {
+    "message": "域名、IP 地址或网址"
+  },
+  "m_test_rules_2rvely": {
+    "message": "测试规则"
+  },
+  "m_off_by_default_keeps_up_to_300_domai_1f1nfky": {
+    "message": "默认关闭。此浏览器会话最多保留 300 条域名级决策，隐私窗口不纳入记录。"
+  },
+  "m_record_requests_zws9ai": {
+    "message": "记录请求"
+  },
+  "m_search_logs_jzd2uw": {
+    "message": "搜索日志"
+  },
+  "m_refresh_28r6qc": {
+    "message": "刷新"
+  },
+  "m_export_filtered_logs_1ho2xv9": {
+    "message": "导出筛选后的日志"
+  },
+  "m_clear_logs_95mcdp": {
+    "message": "清空日志"
+  },
+  "m_json_configuration_1hqcgzp": {
+    "message": "JSON 配置"
+  },
+  "m_import_method_1nmknlh": {
+    "message": "导入方式"
+  },
+  "m_merge_12ow72f": {
+    "message": "合并"
+  },
+  "m_replace_1rhr1wj": {
+    "message": "替换"
+  },
+  "m_preview_import_16aib38": {
+    "message": "预览导入"
+  },
+  "m_apply_import_1g5y2wo": {
+    "message": "应用导入"
+  },
+  "m_export_configuration_g4qrp1": {
+    "message": "导出配置"
+  },
+  "m_theme_ltytua": {
+    "message": "主题"
+  },
+  "m_light_12iob7z": {
+    "message": "浅色"
+  },
+  "m_dark_j8m6w5": {
+    "message": "深色"
+  },
+  "m_language_16us7mj": {
+    "message": "语言"
+  },
+  "m_follow_browser_1nqkyyg": {
+    "message": "跟随浏览器"
+  },
+  "m_start_helper_qajzed": {
+    "message": "启动 Helper"
+  },
+  "m_stop_helper_rdt1yz": {
+    "message": "停止 Helper"
+  },
+  "m_check_helper_1oxrdfx": {
+    "message": "检查 Helper"
+  },
+  "m_run_diagnostics_9g9j6e": {
+    "message": "运行诊断"
+  },
+  "m_export_report_ba8lj": {
+    "message": "导出报告"
+  },
+  "m_delete_proxy_node_1h76bsq": {
+    "message": "删除代理节点"
+  },
+  "m_rule_references_1rernjj": {
+    "message": "规则引用"
+  },
+  "m_delete_node_14kd816": {
+    "message": "删除节点"
+  },
+  "m_proxy_profiles_are_stored_on_this_br_thmo48": {
+    "message": "· 代理配置保存在本浏览器中。"
+  },
+  "m_a_mapped_request_was_blocked_because_74ml1s": {
+    "message": "映射或 Helper 不可用，已阻止映射请求。"
+  },
+  "m_a_request_through_the_mapping_helper_1nywg4q": {
+    "message": "一个经 Helper 映射的请求失败。"
+  },
+  "m_a_request_through_this_proxy_failed__12zmq4e": {
+    "message": "经此代理的请求失败。请重新选择模式以重试并清除此状态。"
+  },
+  "m_add_or_select_a_proxy_node_in_settin_11g0v5w": {
+    "message": "请先在设置中添加或选择代理节点。"
+  },
+  "m_all_actions_m6iw5z": {
+    "message": "全部操作"
+  },
+  "m_all_nodes_hw8so1": {
+    "message": "全部节点"
+  },
+  "m_allow_this_extension_in_private_wind_1e5twl9": {
+    "message": "请在 about:addons 中允许此扩展访问隐私窗口，然后重新选择直连。"
+  },
+  "m_another_extension_controls_browser_p_1ovzj54": {
+    "message": "其他扩展正在控制浏览器代理设置。"
+  },
+  "m_blocked_while_mapping_or_helper_is_u_1e95j3r": {
+    "message": "映射或 Helper 不可用时阻止请求"
+  },
+  "m_browser_policy_prevents_proxy_contro_18n34y7": {
+    "message": "浏览器策略禁止控制代理。"
+  },
+  "m_browser_proxy_control_could_not_be_c_jgz718": {
+    "message": "无法检查浏览器代理控制状态。"
+  },
+  "m_browser_proxy_settings_in_use_1uafvgg": {
+    "message": "正在使用浏览器代理设置"
+  },
+  "m_by_rule_1er741u": {
+    "message": "按规则选择"
+  },
+  "m_changes_saved_q304jd": {
+    "message": "更改已保存。"
+  },
+  "m_choose_a_json_file_up_to_1_mib_1swglpc": {
+    "message": "请选择不超过 1 MiB 的 JSON 文件。"
+  },
+  "m_choose_a_mapping_l43ill": {
+    "message": "选择映射"
+  },
+  "m_choose_a_node_yzvr01": {
+    "message": "选择节点"
+  },
+  "m_choose_a_path_wu258y": {
+    "message": "选择连接路径"
+  },
+  "m_configuration_imported_gzu6mf": {
+    "message": "配置已导入。"
+  },
+  "m_copy_s6g5lw": {
+    "message": "复制"
+  },
+  "m_copy_mapping_choose_a_new_domain_1dc3jdz": {
+    "message": "复制映射 · 请选择新域名"
+  },
+  "m_default_node_selected_phiy9r": {
+    "message": "已选择默认节点。"
+  },
+  "m_delete_oay2cq": {
+    "message": "删除"
+  },
+  "m_direct_mode_applied_179598a": {
+    "message": "直连模式已生效"
+  },
+  "m_disable_1yka0hv": {
+    "message": "停用"
+  },
+  "m_disable_affected_rules_sgasny": {
+    "message": "停用受影响的规则"
+  },
+  "m_disable_affected_rules_and_reset_def_o0423": {
+    "message": "停用受影响的规则并将默认操作重置为系统"
+  },
+  "m_disabled_1h7wnc5": {
+    "message": "已停用"
+  },
+  "m_edit_1i1lcq9": {
+    "message": "编辑"
+  },
+  "m_edit_mapping_k1m607": {
+    "message": "编辑映射"
+  },
+  "m_edit_node_6zvck3": {
+    "message": "编辑节点"
+  },
+  "m_edit_rule_1wfne7x": {
+    "message": "编辑规则"
+  },
+  "m_effective_settings_unconfirmed_1gg9tcf": {
+    "message": "实际设置尚未确认"
+  },
+  "m_enable_117am7i": {
+    "message": "启用"
+  },
+  "m_firefox_reported_a_proxy_routing_err_an77ww": {
+    "message": "Firefox 报告了代理路由错误。"
+  },
+  "m_global_routing_enabled_4w79ph": {
+    "message": "全局代理路由已启用"
+  },
+  "m_local_helper_mapped_ip_7hci3i": {
+    "message": "本地 Helper → 映射 IP"
+  },
+  "m_mapping_settings_saved_1mqsom9": {
+    "message": "映射设置已保存。"
+  },
+  "m_matched_the_default_action_z1wmj9": {
+    "message": "已匹配默认操作。"
+  },
+  "m_move_down_c2tjmw": {
+    "message": "下移"
+  },
+  "m_move_up_1rvkqip": {
+    "message": "上移"
+  },
+  "m_native_messaging_permission_was_decl_iymwik": {
+    "message": "未授予本地消息传递权限。"
+  },
+  "m_no_mappings_yet_15igrpn": {
+    "message": "暂无映射。"
+  },
+  "m_no_matching_mappings_1ylfp3q": {
+    "message": "未找到匹配的映射。"
+  },
+  "m_no_node_105ig8q": {
+    "message": "无节点"
+  },
+  "m_no_rules_match_your_search_cg1xsl": {
+    "message": "没有规则符合搜索条件。"
+  },
+  "m_no_rules_yet_f4wodf": {
+    "message": "暂无规则。"
+  },
+  "m_node_added_g7torr": {
+    "message": "节点已添加。"
+  },
+  "m_node_deleted_d9d51m": {
+    "message": "节点已删除。"
+  },
+  "m_none_deku7v": {
+    "message": "无"
+  },
+  "m_not_synchronized_wbenxk": {
+    "message": "未同步"
+  },
+  "m_private_window_access_allowed_1rpnpqq": {
+    "message": "已允许访问隐私窗口"
+  },
+  "m_private_window_access_off_ugt6wb": {
+    "message": "未允许访问隐私窗口"
+  },
+  "m_proxy_permission_is_unavailable_1q4kaoe": {
+    "message": "代理权限不可用。"
+  },
+  "m_request_blocking_permission_is_unava_1inwbas": {
+    "message": "请求拦截权限不可用。"
+  },
+  "m_rule_routing_and_blocking_enabled_1syhauu": {
+    "message": "规则路由和拦截已启用"
+  },
+  "m_rules_are_unavailable_1axvq2q": {
+    "message": "规则不可用。"
+  },
+  "m_rules_updated_1ydi8n7": {
+    "message": "规则已更新。"
+  },
+  "m_running_j6ts6k": {
+    "message": "运行中"
+  },
+  "m_running_test_1cxz15e": {
+    "message": "正在测试…"
+  },
+  "m_save_changes_r69b3t": {
+    "message": "保存更改"
+  },
+  "m_select_a_node_in_settings_lfc7w8": {
+    "message": "请在设置中选择节点。"
+  },
+  "m_select_the_mode_again_to_request_con_4k5zqc": {
+    "message": "请重新选择模式以请求代理控制权。"
+  },
+  "m_select_the_mode_and_grant_access_to__1a3bfho": {
+    "message": "请选择模式并授权访问所有网站。"
+  },
+  "m_site_access_is_required_to_observe_r_1s5yiui": {
+    "message": "需要网站访问权限才能观察请求。"
+  },
+  "m_stopped_118y86m": {
+    "message": "已停止"
+  },
+  "m_synced_1j3fnt7": {
+    "message": "已同步"
+  },
+  "m_synchronized_1sm1t8b": {
+    "message": "已同步"
+  },
+  "m_target_ip_1_1d83qro": {
+    "message": "目标 IP：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_target_port_1_1uw5o2y": {
+    "message": "目标端口：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_the_extension_background_is_unavaila_fdxa7": {
+    "message": "扩展后台不可用。"
+  },
+  "m_unconfirmed_126zmar": {
+    "message": "未确认"
+  },
+  "m_unsynced_wb4tns": {
+    "message": "未同步"
+  },
+  "m_1_of_2_entries_1pfbsjv": {
+    "message": "显示 $arg2$ 条中的 $arg1$ 条",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_1_port_2_1des101": {
+    "message": "$arg1$ 端口 $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_1_rules_2_mappings_helper_3_logs_4_10c6oz9": {
+    "message": "$arg1$ 条规则 · $arg2$ 个映射 · Helper $arg3$ · 日志$arg4$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "m_1_2_nodes_3_rules_4_mappings_mode_af_1yyjobx": {
+    "message": "$arg1$ → $arg2$ 个节点、$arg3$ 条规则、$arg4$ 个映射\n导入后的模式：$arg5$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      },
+      "arg5": {
+        "content": "$5"
+      }
+    }
+  },
+  "m_action_1_2_1t1muo4": {
+    "message": "操作：$arg1$$arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_connected_http_1_120vo0u": {
+    "message": "已连接 · HTTP $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_delete_1_ffni1x": {
+    "message": "删除“$arg1$”？",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_failed_1_18j588s": {
+    "message": "失败 · $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_helper_1_2_3_1c2kqs9": {
+    "message": "Helper $arg1$ · $arg2$ · $arg3$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "m_helper_1_2_6zroyh": {
+    "message": "Helper：$arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_mapping_1_jpfbvs": {
+    "message": "映射：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_normalized_target_1_h3u4gs": {
+    "message": "规范化目标：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_path_1_12vec97": {
+    "message": "路径：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_rebind_to_1_3nsjqj": {
+    "message": "重新绑定到 $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_rule_1_priority_2_79olyh": {
+    "message": "规则：$arg1$ · 优先级 $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_1_is_used_by_2_rule_s_3_vxlyqu": {
+    "message": "“$arg1$”被 $arg2$ 条规则$arg3$引用。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "m_and_the_default_action_1wlfgh0": {
+    "message": "及默认操作"
+  },
+  "m_default_port_2c4ug8": {
+    "message": " · 默认端口"
+  },
+  "m_on_qvtz3k": {
+    "message": "开启"
+  },
+  "m_off_3tlu3u": {
+    "message": "关闭"
+  },
+  "m_idle_jbuwmr": {
+    "message": "待连接"
+  },
+  "m_connected_ye8ewg": {
+    "message": "已连接"
+  },
+  "m_unavailable_1okhrqh": {
+    "message": "不可用"
+  },
+  "m_yes_1dudzcg": {
+    "message": "是"
+  },
+  "m_no_r5wqai": {
+    "message": "否"
+  },
+  "m_replace_the_current_configuration_wi_gna0rk": {
+    "message": "使用此文件替换当前配置？"
+  },
+  "m_install_the_linux_helper_with_the_us_unlfod": {
+    "message": "请使用用户级安装脚本安装 Linux Helper，然后选择“检查 Helper”。"
+  },
+  "m_helper_installation_guide_shgr0z": {
+    "message": "Helper 安装指南"
+  },
+  "m_extension_version_4apt76": {
+    "message": "扩展版本"
+  },
+  "m_browser_13dzmen": {
+    "message": "浏览器"
+  },
+  "m_browser_version_1vo5x3j": {
+    "message": "浏览器版本"
+  },
+  "m_effective_mode_1fl7irh": {
+    "message": "实际模式"
+  },
+  "m_proxy_control_1upe9ii": {
+    "message": "代理控制"
+  },
+  "m_proxy_permission_1i4rlda": {
+    "message": "代理权限"
+  },
+  "m_host_access_gghdc3": {
+    "message": "网站访问"
+  },
+  "m_private_window_access_1ygt52y": {
+    "message": "隐私窗口访问"
+  },
+  "m_request_blocking_1op5tvp": {
+    "message": "请求拦截"
+  },
+  "m_nodes_1piw64a": {
+    "message": "节点"
+  },
+  "m_enabled_rules_n9hp9p": {
+    "message": "已启用规则"
+  },
+  "m_enabled_mappings_1sl66zh": {
+    "message": "已启用映射"
+  },
+  "m_native_connection_1ow27wa": {
+    "message": "本地连接"
+  },
+  "m_helper_version_yy5e1l": {
+    "message": "Helper 版本"
+  },
+  "m_proxy_running_o60bk8": {
+    "message": "代理运行状态"
+  },
+  "m_mapping_sync_quif7c": {
+    "message": "映射同步"
+  },
+  "m_logging_rq08xq": {
+    "message": "日志记录"
+  },
+  "m_last_error_1a7xgo3": {
+    "message": "最近错误"
+  },
+  "m_decision_recorded_1cfo63t": {
+    "message": "已记录决策"
+  },
+  "m_request_completed_8nbdl7": {
+    "message": "请求完成"
+  },
+  "m_request_failed_1w9e247": {
+    "message": "请求失败"
+  },
+  "m_request_rejected_132e6cs": {
+    "message": "请求已拦截"
+  },
+  "m_mapping_unavailable_1gup18b": {
+    "message": "映射不可用"
+  },
+  "m_proxy_failure_fis7f9": {
+    "message": "代理失败"
+  },
+  "m_tls_failure_e1gs38": {
+    "message": "TLS 失败"
+  },
+  "m_network_failure_1m91gfb": {
+    "message": "网络失败"
+  },
+  "m_controllable_17t869m": {
+    "message": "可以控制"
+  },
+  "m_controlled_by_this_extension_xkdaat": {
+    "message": "由此扩展控制"
+  },
+  "m_controlled_by_another_extension_1vkv3ui": {
+    "message": "由其他扩展控制"
+  },
+  "m_not_controllable_1kosxfx": {
+    "message": "无法控制"
+  },
+  "m_could_not_complete_the_operation_gr6bni": {
+    "message": "无法完成操作。"
+  },
+  "m_firefox_did_not_apply_the_direct_set_1rokfpk": {
+    "message": "Firefox 未应用直连设置。"
+  },
+  "m_the_browser_rejected_the_proxy_setti_quje3o": {
+    "message": "浏览器拒绝了代理设置更改。"
+  },
+  "m_native_helper_disconnected_or_could__1clvkwe": {
+    "message": "本地 Helper 已断开或未找到。请安装后重试。"
+  },
+  "m_native_helper_timed_out_check_the_in_4kccyc": {
+    "message": "等待本地 Helper 超时。请检查安装并重新连接。"
+  },
+  "m_helper_version_1_is_incompatible_ins_1oj0sza": {
+    "message": "Helper $arg1$ 不兼容。请安装 Helper $arg2$ 并重启扩展。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_helper_configuration_could_not_be_sy_11b4pbk": {
+    "message": "无法同步 Helper 配置。"
+  },
+  "m_could_not_start_the_local_proxy_list_1rue5ld": {
+    "message": "无法启动本地代理监听。"
+  },
+  "m_start_and_synchronize_the_helper_fir_1wn9i7f": {
+    "message": "请先启动并同步 Helper。"
+  },
+  "m_enter_an_http_s_url_without_credenti_9zexm7": {
+    "message": "请输入不包含凭据的 HTTP(S) 网址。"
+  },
+  "m_the_url_must_match_the_enabled_mappi_ie5byd": {
+    "message": "网址必须匹配已启用的映射域名。"
+  },
+  "m_connection_test_timed_out_zgfknq": {
+    "message": "连接测试超时。"
+  },
+  "m_proxy_connection_or_tls_verification_1q4y3pn": {
+    "message": "代理连接或 TLS 验证失败。"
+  },
+  "m_the_helper_rejected_the_supplied_con_12uc0r3": {
+    "message": "Helper 拒绝了所提供的配置。"
+  },
+  "m_unable_to_send_a_message_to_the_help_14bla51": {
+    "message": "无法向 Helper 发送消息。"
+  },
+  "m_native_messaging_permission_is_requi_ncx4fi": {
+    "message": "需要本地消息传递权限。"
+  },
+  "m_this_proxy_node_no_longer_exists_1xkzsqp": {
+    "message": "此代理节点已不存在。"
+  },
+  "m_invalid_configuration_json_bycp2i": {
+    "message": "配置 JSON 无效。"
+  },
+  "m_invalid_or_unsupported_configuration_wprz2": {
+    "message": "配置版本无效或不受支持。"
+  },
+  "m_invalid_configuration_lists_nkxyo7": {
+    "message": "配置列表无效。"
+  },
+  "m_invalid_ui_theme_1m4fav7": {
+    "message": "界面主题无效。"
+  },
+  "m_choose_merge_or_replace_niuomp": {
+    "message": "请选择合并或替换。"
+  },
+  "m_conflicting_mapping_for_1_edit_the_i_ld0jft": {
+    "message": "$arg1$ 的映射冲突。请编辑导入文件或选择替换。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_enter_a_valid_domain_1amdjmm": {
+    "message": "请输入有效的域名。"
+  },
+  "m_enter_an_ipv_1_address_or_cidr_range_1xizyvw": {
+    "message": "请输入 IPv$arg1$ 地址或 CIDR 网段。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_enter_a_url_with_a_hostname_17ybhgz": {
+    "message": "请输入包含主机名的网址。"
+  },
+  "m_enter_a_proxy_hostname_or_ip_address_1ujv0il": {
+    "message": "请输入代理主机名或 IP 地址。"
+  },
+  "m_enter_a_valid_ipv6_address_vv0z6l": {
+    "message": "请输入有效的 IPv6 地址。"
+  },
+  "m_enter_a_valid_dotted_decimal_ipv4_ad_1ct557p": {
+    "message": "请输入有效的点分十进制 IPv4 地址。"
+  },
+  "m_enter_a_valid_hostname_without_a_sch_iq7czw": {
+    "message": "请输入有效的主机名，无需协议、端口或路径。"
+  },
+  "m_enter_a_name_of_1_80_characters_17eygm8": {
+    "message": "请输入 1 至 80 个字符的名称。"
+  },
+  "m_choose_http_https_or_socks5_1clp1eu": {
+    "message": "请选择 HTTP、HTTPS 或 SOCKS5。"
+  },
+  "m_enter_a_whole_port_number_from_1_to__1fiysk1": {
+    "message": "请输入 1 至 65535 之间的端口号。"
+  },
+  "m_enter_a_mapping_name_of_1_80_charact_pl418q": {
+    "message": "请输入 1 至 80 个字符的映射名称。"
+  },
+  "m_enter_a_literal_ipv4_or_ipv6_address_eu82do": {
+    "message": "请输入字面 IPv4 或 IPv6 地址。"
+  },
+  "m_enter_a_port_from_1_to_65535_or_leav_zj6et6": {
+    "message": "请输入 1 至 65535 之间的端口号，也可以留空。"
+  },
+  "m_invalid_mapping_state_1mr3wmr": {
+    "message": "映射状态无效。"
+  },
+  "m_this_mapping_no_longer_exists_1mobs8x": {
+    "message": "此映射已不存在。"
+  },
+  "m_remove_or_rebind_rules_using_this_ma_p33y17": {
+    "message": "请先移除或重新绑定引用此映射的规则，再删除映射。"
+  },
+  "m_remove_or_rebind_rules_using_this_ma_1ua9oit": {
+    "message": "请先移除或重新绑定引用此映射的规则，再修改域名。"
+  },
+  "m_this_domain_already_has_a_mapping_ch_633wrw": {
+    "message": "此域名已有映射。请为副本选择其他域名。"
+  },
+  "m_the_mapping_limit_is_2_000_1cuku1l": {
+    "message": "映射上限为 2,000 条。"
+  },
+  "m_enter_a_domain_keyword_jfzl55": {
+    "message": "请输入域名关键词。"
+  },
+  "m_choose_a_rule_action_ktjvjf": {
+    "message": "请选择规则操作。"
+  },
+  "m_map_requires_an_exact_domain_rule_1mxjgkj": {
+    "message": "MAP 需要精确匹配的 DOMAIN 规则。"
+  },
+  "m_choose_an_existing_proxy_node_17gmdzm": {
+    "message": "请选择已有代理节点。"
+  },
+  "m_enter_a_rule_name_of_1_80_characters_avr682": {
+    "message": "请输入 1 至 80 个字符的规则名称。"
+  },
+  "m_choose_a_match_type_11no4fs": {
+    "message": "请选择匹配类型。"
+  },
+  "m_the_match_value_is_too_long_elbfzq": {
+    "message": "匹配值过长。"
+  },
+  "m_choose_an_existing_mapping_with_the__tjkb8k": {
+    "message": "请选择域名完全相同的已有映射。"
+  },
+  "m_duplicate_or_missing_node_id_10imc1w": {
+    "message": "节点 ID 重复或缺失。"
+  },
+  "m_this_configuration_requires_a_newer__18h38eg": {
+    "message": "此配置需要更新版本的扩展。"
+  },
+  "m_invalid_mode_or_selected_node_ets9q7": {
+    "message": "模式或所选节点无效。"
+  },
+  "m_duplicate_or_missing_mapping_id_or_d_jrclv5": {
+    "message": "映射 ID 或域名重复或缺失。"
+  },
+  "m_duplicate_or_missing_rule_id_5m9a1q": {
+    "message": "规则 ID 重复或缺失。"
+  },
+  "m_unknown_theme_99fzsu": {
+    "message": "未知主题。"
+  },
+  "m_unknown_language_4cy849": {
+    "message": "未知语言。"
+  },
+  "m_unknown_proxy_mode_14jb1yq": {
+    "message": "未知代理模式。"
+  },
+  "m_select_a_proxy_node_in_settings_befo_18k1h70": {
+    "message": "请先在设置中选择代理节点，再启用全局模式。"
+  },
+  "m_this_node_no_longer_exists_1o5njt9": {
+    "message": "此节点已不存在。"
+  },
+  "m_switch_modes_or_select_another_node__idbzv3": {
+    "message": "请切换模式或选择其他节点，再删除当前节点。"
+  },
+  "m_rebind_or_disable_rules_that_use_thi_1m26gd3": {
+    "message": "请重新绑定或停用引用此节点的规则。"
+  },
+  "m_this_rule_no_longer_exists_1f9uss3": {
+    "message": "此规则已不存在。"
+  },
+  "m_invalid_move_sazlwp": {
+    "message": "无效的移动操作。"
+  },
+  "m_unknown_action_qozlw5": {
+    "message": "未知操作。"
+  },
+  "m_unknown_helper_command_12xt07w": {
+    "message": "未知的 Helper 命令。"
+  },
+  "extension_description": {
+    "message": "管理代理节点、网络规则和本地域名映射。"
+  }
+}

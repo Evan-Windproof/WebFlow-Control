@@ -1,3 +1,4 @@
+import { t, localizeError } from "../ui/i18n.js";
 import { compileRules, RULE_ACTIONS, RULE_TYPES } from "../core/rules.js";
 import { call } from "../ui/client.js";
 
@@ -32,7 +33,7 @@ function setEditor(rule) {
   editor.elements.nodeId.value = rule?.nodeId ?? "";
   editor.elements.mappingId.value = rule?.mappingId ?? "";
   editor.elements.enabled.checked = rule?.enabled ?? true;
-  document.getElementById("rule-form-heading").textContent = rule ? "Edit rule" : "Add a rule";
+  document.getElementById("rule-form-heading").textContent = rule ? t("Edit rule") : t("Add a rule");
   cancel.hidden = !rule;
   syncForm(editor);
 }
@@ -41,9 +42,11 @@ function renderRules() {
   if (!config) return;
   const focused = list.contains(document.activeElement) ? document.activeElement.dataset.key : null;
   const query = search.value.trim().toLowerCase();
+  const nodesById = new Map(config.nodes.map(node => [node.id, node]));
+  const mappingsById = new Map(config.mappings.map(mapping => [mapping.id, mapping]));
   const rows = config.rules.flatMap((rule, index) => {
-    const node = config.nodes.find(node => node.id === rule.nodeId);
-    const mapping = config.mappings.find(entry => entry.id === rule.mappingId);
+    const node = nodesById.get(rule.nodeId);
+    const mapping = mappingsById.get(rule.mappingId);
     const text = [rule.name, rule.type, rule.value, rule.action, node?.name, mapping?.name].join(" ");
     if (!text.toLowerCase().includes(query)) return [];
     const row = document.createElement("li");
@@ -56,8 +59,8 @@ function renderRules() {
     badge.dataset.action = rule.action;
     badge.textContent = rule.action;
     const description = document.createElement("small");
-    description.textContent = [rule.enabled ? "Enabled" : "Disabled", rule.type,
-      rule.value, mapping?.name, rule.action === "PROXY" ? node?.name ?? "No node" : ""].filter(Boolean).join(" · ");
+    description.textContent = [rule.enabled ? t("Enabled") : t("Disabled"), rule.type,
+      rule.value, mapping?.name, rule.action === "PROXY" ? node?.name ?? t("No node") : ""].filter(Boolean).join(" · ");
     meta.append(badge, description);
     const controls = document.createElement("div");
     controls.className = "actions";
@@ -70,13 +73,13 @@ function renderRules() {
       button.addEventListener("click", handler);
       controls.append(button);
     }
-    control("Edit", "edit", () => { setEditor(rule); editor.elements.name.focus(); });
-    control("Copy", "copy", () => void update("copyRule", { id: rule.id }));
-    control(rule.enabled ? "Disable" : "Enable", "toggle", () => void update("toggleRule", { id: rule.id }));
-    control("Move up", "up", () => void update("moveRule", { id: rule.id, offset: -1 }), index === 0);
-    control("Move down", "down", () => void update("moveRule", { id: rule.id, offset: 1 }), index === config.rules.length - 1);
-    control("Delete", "delete", () => {
-      if (window.confirm(`Delete “${rule.name}”?`)) void update("deleteRule", { id: rule.id });
+    control(t("Edit"), "edit", () => { setEditor(rule); editor.elements.name.focus(); });
+    control(t("Copy"), "copy", () => void update("copyRule", { id: rule.id }));
+    control(rule.enabled ? t("Disable") : t("Enable"), "toggle", () => void update("toggleRule", { id: rule.id }));
+    control(t("Move up"), "up", () => void update("moveRule", { id: rule.id, offset: -1 }), index === 0);
+    control(t("Move down"), "down", () => void update("moveRule", { id: rule.id, offset: 1 }), index === config.rules.length - 1);
+    control(t("Delete"), "delete", () => {
+      if (window.confirm(t("Delete “$1”?", rule.name))) void update("deleteRule", { id: rule.id });
     });
     row.append(name, meta, controls);
     return [row];
@@ -88,16 +91,16 @@ function renderRules() {
   }
   const empty = document.getElementById("rules-empty");
   empty.hidden = rows.length > 0;
-  empty.textContent = query ? "No rules match your search." : "No rules yet.";
+  empty.textContent = query ? t("No rules match your search.") : t("No rules yet.");
 }
 
 export function renderRuleSettings(next) {
   const defaultChanged = !config || config.defaultAction.action !== next.defaultAction.action ||
     config.defaultAction.nodeId !== next.defaultAction.nodeId;
   config = next;
-  const nodeOptions = [["", "Choose a node"], ...config.nodes.map(node => [node.id, node.name])];
+  const nodeOptions = [["", t("Choose a node")], ...config.nodes.map(node => [node.id, node.name])];
   options(editor.elements.nodeId, nodeOptions, editor.elements.nodeId.value);
-  options(editor.elements.mappingId, [["", "Choose a mapping"], ...config.mappings.map(entry =>
+  options(editor.elements.mappingId, [["", t("Choose a mapping")], ...config.mappings.map(entry =>
     [entry.id, `${entry.name} · ${entry.domain}`])], editor.elements.mappingId.value);
   options(defaults.elements.nodeId, nodeOptions, defaultChanged ? config.defaultAction.nodeId ?? "" : defaults.elements.nodeId.value);
   if (defaultChanged) defaults.elements.action.value = config.defaultAction.action;
@@ -112,11 +115,11 @@ async function update(action, fields) {
   pending = true;
   try {
     renderRuleSettings((await call(action, fields)).config);
-    feedback.textContent = "Rules updated.";
+    feedback.textContent = t("Rules updated.");
     feedback.classList.remove("error");
     return true;
   } catch (error) {
-    feedback.textContent = error.message;
+    feedback.textContent = localizeError(error);
     feedback.classList.add("error");
     return false;
   } finally {
@@ -154,21 +157,21 @@ document.getElementById("rule-tester").addEventListener("submit", async event =>
     const result = compileRules(state.config).test(target);
     const fallbackPort = /^(https|wss):/i.test(target) ? 443 : 80;
     const route = result.mapping ? [
-      `Mapping: ${result.mapping.name}`,
-      `Target IP: ${result.mapping.ip}`,
-      `Target port: ${result.mapping.port ?? (target.includes("://") ? fallbackPort : "80 HTTP / 443 HTTPS")}`,
-      `Helper: ${state.helper.running ? "Running" : "Stopped"} · ${state.helper.synchronized ? "Synced" : "Unsynced"}`,
-      `Path: ${result.mapping.enabled && state.helper.running && state.helper.synchronized
-        ? "Local Helper → mapped IP" : "Blocked while mapping or Helper is unavailable"}`
+      t("Mapping: $1", result.mapping.name),
+      t("Target IP: $1", result.mapping.ip),
+      t("Target port: $1", result.mapping.port ?? (target.includes("://") ? fallbackPort : "80 HTTP / 443 HTTPS")),
+      t("Helper: $1 · $2", state.helper.running ? t("Running") : t("Stopped"), state.helper.synchronized ? t("Synced") : t("Unsynced")),
+      t("Path: $1", result.mapping.enabled && state.helper.running && state.helper.synchronized
+        ? t("Local Helper → mapped IP") : t("Blocked while mapping or Helper is unavailable"))
     ] : [];
     output.textContent = [
-      `Normalized target: ${result.host}`,
-      result.rule ? `Rule: ${result.rule.name} · Priority ${result.priority}` : "Matched the default action.",
-      `Action: ${result.action}${result.node ? ` · ${result.node.name}` : ""}`, ...route
+      t("Normalized target: $1", result.host),
+      result.rule ? t("Rule: $1 · Priority $2", result.rule.name, result.priority) : t("Matched the default action."),
+      t("Action: $1$2", result.action, result.node ? ` · ${result.node.name}` : ""), ...route
     ].join("\n");
     output.classList.remove("error");
   } catch (error) {
-    output.textContent = error.message;
+    output.textContent = localizeError(error);
     output.classList.add("error");
   }
 });

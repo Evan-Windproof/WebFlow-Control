@@ -1,0 +1,1022 @@
+{
+  "m_manage_proxy_profiles_network_rules__1eg8t9c": {
+    "message": "管理代理節點、網路規則與本機網域對應。"
+  },
+  "m_settings_webflow_control_g1o6xu": {
+    "message": "設定 · WebFlow Control"
+  },
+  "m_settings_ktdb8o": {
+    "message": "設定"
+  },
+  "m_settings_sections_htmx84": {
+    "message": "設定導覽"
+  },
+  "m_current_proxy_status_1o6ud7k": {
+    "message": "目前代理狀態"
+  },
+  "m_reading_browser_settings_uxjjsu": {
+    "message": "正在讀取瀏覽器設定…"
+  },
+  "m_selected_mode_1pwaslb": {
+    "message": "選定模式"
+  },
+  "m_selected_node_7x3qu0": {
+    "message": "選定節點"
+  },
+  "m_proxy_mode_2a0yvy": {
+    "message": "代理模式"
+  },
+  "m_system_13qbhrw": {
+    "message": "系統"
+  },
+  "m_direct_yefnp8": {
+    "message": "直接連線"
+  },
+  "m_global_rrldxq": {
+    "message": "全域"
+  },
+  "m_rule_yi4uer": {
+    "message": "規則"
+  },
+  "m_open_settings_5bx4nq": {
+    "message": "開啟設定"
+  },
+  "m_proxy_nodes_1lp1phq": {
+    "message": "代理節點"
+  },
+  "m_proxy_nodes_1ygqqpa": {
+    "message": "代理節點"
+  },
+  "m_rules_igop6o": {
+    "message": "規則"
+  },
+  "m_hosts_1llpl10": {
+    "message": "網域對應"
+  },
+  "m_rule_tester_9fzjay": {
+    "message": "規則測試器"
+  },
+  "m_network_logs_8foaus": {
+    "message": "網路記錄"
+  },
+  "m_configuration_7beqft": {
+    "message": "組態管理"
+  },
+  "m_diagnostics_1stxhg7": {
+    "message": "診斷"
+  },
+  "m_global_mode_uses_the_selected_node_g7zvpj": {
+    "message": "全域模式使用選定節點。"
+  },
+  "m_no_proxy_nodes_yet_1v6j1x": {
+    "message": "尚無代理節點。"
+  },
+  "m_default_proxy_node_1jsgxvi": {
+    "message": "預設代理節點"
+  },
+  "m_add_a_node_gxynu5": {
+    "message": "新增節點"
+  },
+  "m_name_4el6o6": {
+    "message": "名稱"
+  },
+  "m_office_proxy_ky2gcd": {
+    "message": "辦公室代理"
+  },
+  "m_protocol_kmlgb9": {
+    "message": "通訊協定"
+  },
+  "m_port_1qx5adi": {
+    "message": "連接埠"
+  },
+  "m_server_ud9alu": {
+    "message": "伺服器"
+  },
+  "m_add_node_15qglco": {
+    "message": "新增節點"
+  },
+  "m_cancel_edit_fxkdyt": {
+    "message": "取消編輯"
+  },
+  "m_test_connection_1ghd2fr": {
+    "message": "連線測試"
+  },
+  "m_proxy_or_mapping_7cnjly": {
+    "message": "代理或對應"
+  },
+  "m_test_url_1jqnfnc": {
+    "message": "測試網址"
+  },
+  "m_run_connection_test_xpf08m": {
+    "message": "開始連線測試"
+  },
+  "m_sends_one_request_to_the_url_you_ent_1cc0kxw": {
+    "message": "透過選定路徑向輸入的網址傳送一次請求。需要 Helper。"
+  },
+  "m_rule_mode_applies_the_first_enabled__1v7f950": {
+    "message": "規則模式由上而下套用第一條已啟用且符合的規則。"
+  },
+  "m_search_rules_1s43vgy": {
+    "message": "搜尋規則"
+  },
+  "m_name_match_action_or_node_15rpfjo": {
+    "message": "名稱、比對值、動作或節點"
+  },
+  "m_rules_in_priority_order_1mo86bp": {
+    "message": "依優先順序排列的規則"
+  },
+  "m_add_a_rule_10wminn": {
+    "message": "新增規則"
+  },
+  "m_match_type_3h4h6a": {
+    "message": "比對類型"
+  },
+  "m_match_value_1kqovzf": {
+    "message": "比對值"
+  },
+  "m_action_2wk0tb": {
+    "message": "動作"
+  },
+  "m_proxy_node_rs9bu1": {
+    "message": "代理節點"
+  },
+  "m_mapping_1bwkf1h": {
+    "message": "對應"
+  },
+  "m_enabled_17fi4vy": {
+    "message": "已啟用"
+  },
+  "m_save_rule_3w27hi": {
+    "message": "儲存規則"
+  },
+  "m_default_action_5wio6w": {
+    "message": "預設動作"
+  },
+  "m_save_default_km71o5": {
+    "message": "儲存預設值"
+  },
+  "m_use_these_mappings_from_exact_domain_16xulae": {
+    "message": "在精確比對的 DOMAIN → MAP 規則中使用這些對應。"
+  },
+  "m_search_mappings_19sdv04": {
+    "message": "搜尋對應"
+  },
+  "m_add_a_mapping_1je2kh1": {
+    "message": "新增對應"
+  },
+  "m_domain_1gqyxox": {
+    "message": "網域"
+  },
+  "m_target_ip_bkvvt": {
+    "message": "目標 IP"
+  },
+  "m_target_port_optional_xig5ou": {
+    "message": "目標連接埠（選填）"
+  },
+  "m_80_or_443_by_protocol_1cmpyi4": {
+    "message": "依通訊協定使用 80 或 443"
+  },
+  "m_save_mapping_yk95pi": {
+    "message": "儲存對應"
+  },
+  "m_cancel_ew9em3": {
+    "message": "取消"
+  },
+  "m_domain_ip_address_or_url_ho4bnc": {
+    "message": "網域、IP 位址或網址"
+  },
+  "m_test_rules_2rvely": {
+    "message": "測試規則"
+  },
+  "m_off_by_default_keeps_up_to_300_domai_1f1nfky": {
+    "message": "預設關閉。此瀏覽器工作階段最多保留 300 筆網域層級決策，不記錄隱私視窗。"
+  },
+  "m_record_requests_zws9ai": {
+    "message": "記錄請求"
+  },
+  "m_search_logs_jzd2uw": {
+    "message": "搜尋記錄"
+  },
+  "m_refresh_28r6qc": {
+    "message": "重新整理"
+  },
+  "m_export_filtered_logs_1ho2xv9": {
+    "message": "匯出篩選後的記錄"
+  },
+  "m_clear_logs_95mcdp": {
+    "message": "清除記錄"
+  },
+  "m_json_configuration_1hqcgzp": {
+    "message": "JSON 組態"
+  },
+  "m_import_method_1nmknlh": {
+    "message": "匯入方式"
+  },
+  "m_merge_12ow72f": {
+    "message": "合併"
+  },
+  "m_replace_1rhr1wj": {
+    "message": "取代"
+  },
+  "m_preview_import_16aib38": {
+    "message": "預覽匯入"
+  },
+  "m_apply_import_1g5y2wo": {
+    "message": "套用匯入"
+  },
+  "m_export_configuration_g4qrp1": {
+    "message": "匯出組態"
+  },
+  "m_theme_ltytua": {
+    "message": "佈景主題"
+  },
+  "m_light_12iob7z": {
+    "message": "淺色"
+  },
+  "m_dark_j8m6w5": {
+    "message": "深色"
+  },
+  "m_language_16us7mj": {
+    "message": "語言"
+  },
+  "m_follow_browser_1nqkyyg": {
+    "message": "跟隨瀏覽器"
+  },
+  "m_start_helper_qajzed": {
+    "message": "啟動 Helper"
+  },
+  "m_stop_helper_rdt1yz": {
+    "message": "停止 Helper"
+  },
+  "m_check_helper_1oxrdfx": {
+    "message": "檢查 Helper"
+  },
+  "m_run_diagnostics_9g9j6e": {
+    "message": "執行診斷"
+  },
+  "m_export_report_ba8lj": {
+    "message": "匯出報告"
+  },
+  "m_delete_proxy_node_1h76bsq": {
+    "message": "刪除代理節點"
+  },
+  "m_rule_references_1rernjj": {
+    "message": "規則參照"
+  },
+  "m_delete_node_14kd816": {
+    "message": "刪除節點"
+  },
+  "m_proxy_profiles_are_stored_on_this_br_thmo48": {
+    "message": "· 代理組態儲存在此瀏覽器。"
+  },
+  "m_a_mapped_request_was_blocked_because_74ml1s": {
+    "message": "對應或 Helper 無法使用，已封鎖對應請求。"
+  },
+  "m_a_request_through_the_mapping_helper_1nywg4q": {
+    "message": "一筆經 Helper 對應的請求失敗。"
+  },
+  "m_a_request_through_this_proxy_failed__12zmq4e": {
+    "message": "經此代理的請求失敗。請重新選取模式以重試並清除此狀態。"
+  },
+  "m_add_or_select_a_proxy_node_in_settin_11g0v5w": {
+    "message": "請先在設定中新增或選取代理節點。"
+  },
+  "m_all_actions_m6iw5z": {
+    "message": "所有動作"
+  },
+  "m_all_nodes_hw8so1": {
+    "message": "所有節點"
+  },
+  "m_allow_this_extension_in_private_wind_1e5twl9": {
+    "message": "請在 about:addons 中允許此擴充套件存取隱私視窗，再重新選取直接連線。"
+  },
+  "m_another_extension_controls_browser_p_1ovzj54": {
+    "message": "其他擴充套件正在控制瀏覽器代理設定。"
+  },
+  "m_blocked_while_mapping_or_helper_is_u_1e95j3r": {
+    "message": "對應或 Helper 無法使用時封鎖請求"
+  },
+  "m_browser_policy_prevents_proxy_contro_18n34y7": {
+    "message": "瀏覽器政策禁止控制代理。"
+  },
+  "m_browser_proxy_control_could_not_be_c_jgz718": {
+    "message": "無法檢查瀏覽器代理控制狀態。"
+  },
+  "m_browser_proxy_settings_in_use_1uafvgg": {
+    "message": "正在使用瀏覽器代理設定"
+  },
+  "m_by_rule_1er741u": {
+    "message": "依規則選取"
+  },
+  "m_changes_saved_q304jd": {
+    "message": "變更已儲存。"
+  },
+  "m_choose_a_json_file_up_to_1_mib_1swglpc": {
+    "message": "請選擇不超過 1 MiB 的 JSON 檔案。"
+  },
+  "m_choose_a_mapping_l43ill": {
+    "message": "選擇對應"
+  },
+  "m_choose_a_node_yzvr01": {
+    "message": "選擇節點"
+  },
+  "m_choose_a_path_wu258y": {
+    "message": "選擇連線路徑"
+  },
+  "m_configuration_imported_gzu6mf": {
+    "message": "組態已匯入。"
+  },
+  "m_copy_s6g5lw": {
+    "message": "複製"
+  },
+  "m_copy_mapping_choose_a_new_domain_1dc3jdz": {
+    "message": "複製對應 · 請選擇新網域"
+  },
+  "m_default_node_selected_phiy9r": {
+    "message": "已選取預設節點。"
+  },
+  "m_delete_oay2cq": {
+    "message": "刪除"
+  },
+  "m_direct_mode_applied_179598a": {
+    "message": "直接連線模式已生效"
+  },
+  "m_disable_1yka0hv": {
+    "message": "停用"
+  },
+  "m_disable_affected_rules_sgasny": {
+    "message": "停用受影響的規則"
+  },
+  "m_disable_affected_rules_and_reset_def_o0423": {
+    "message": "停用受影響的規則，並將預設動作重設為系統"
+  },
+  "m_disabled_1h7wnc5": {
+    "message": "已停用"
+  },
+  "m_edit_1i1lcq9": {
+    "message": "編輯"
+  },
+  "m_edit_mapping_k1m607": {
+    "message": "編輯對應"
+  },
+  "m_edit_node_6zvck3": {
+    "message": "編輯節點"
+  },
+  "m_edit_rule_1wfne7x": {
+    "message": "編輯規則"
+  },
+  "m_effective_settings_unconfirmed_1gg9tcf": {
+    "message": "實際設定尚未確認"
+  },
+  "m_enable_117am7i": {
+    "message": "啟用"
+  },
+  "m_firefox_reported_a_proxy_routing_err_an77ww": {
+    "message": "Firefox 回報代理路由錯誤。"
+  },
+  "m_global_routing_enabled_4w79ph": {
+    "message": "全域代理路由已啟用"
+  },
+  "m_local_helper_mapped_ip_7hci3i": {
+    "message": "本機 Helper → 對應 IP"
+  },
+  "m_mapping_settings_saved_1mqsom9": {
+    "message": "對應設定已儲存。"
+  },
+  "m_matched_the_default_action_z1wmj9": {
+    "message": "已比對預設動作。"
+  },
+  "m_move_down_c2tjmw": {
+    "message": "下移"
+  },
+  "m_move_up_1rvkqip": {
+    "message": "上移"
+  },
+  "m_native_messaging_permission_was_decl_iymwik": {
+    "message": "未授予原生訊息傳遞權限。"
+  },
+  "m_no_mappings_yet_15igrpn": {
+    "message": "尚無對應。"
+  },
+  "m_no_matching_mappings_1ylfp3q": {
+    "message": "找不到符合的對應。"
+  },
+  "m_no_node_105ig8q": {
+    "message": "無節點"
+  },
+  "m_no_rules_match_your_search_cg1xsl": {
+    "message": "沒有規則符合搜尋條件。"
+  },
+  "m_no_rules_yet_f4wodf": {
+    "message": "尚無規則。"
+  },
+  "m_node_added_g7torr": {
+    "message": "節點已新增。"
+  },
+  "m_node_deleted_d9d51m": {
+    "message": "節點已刪除。"
+  },
+  "m_none_deku7v": {
+    "message": "無"
+  },
+  "m_not_synchronized_wbenxk": {
+    "message": "尚未同步"
+  },
+  "m_private_window_access_allowed_1rpnpqq": {
+    "message": "已允許存取隱私視窗"
+  },
+  "m_private_window_access_off_ugt6wb": {
+    "message": "未允許存取隱私視窗"
+  },
+  "m_proxy_permission_is_unavailable_1q4kaoe": {
+    "message": "代理權限無法使用。"
+  },
+  "m_request_blocking_permission_is_unava_1inwbas": {
+    "message": "請求封鎖權限無法使用。"
+  },
+  "m_rule_routing_and_blocking_enabled_1syhauu": {
+    "message": "規則路由與封鎖已啟用"
+  },
+  "m_rules_are_unavailable_1axvq2q": {
+    "message": "規則無法使用。"
+  },
+  "m_rules_updated_1ydi8n7": {
+    "message": "規則已更新。"
+  },
+  "m_running_j6ts6k": {
+    "message": "執行中"
+  },
+  "m_running_test_1cxz15e": {
+    "message": "正在測試…"
+  },
+  "m_save_changes_r69b3t": {
+    "message": "儲存變更"
+  },
+  "m_select_a_node_in_settings_lfc7w8": {
+    "message": "請在設定中選取節點。"
+  },
+  "m_select_the_mode_again_to_request_con_4k5zqc": {
+    "message": "請重新選取模式以要求代理控制權。"
+  },
+  "m_select_the_mode_and_grant_access_to__1a3bfho": {
+    "message": "請選取模式並允許存取所有網站。"
+  },
+  "m_site_access_is_required_to_observe_r_1s5yiui": {
+    "message": "需要網站存取權限才能觀察請求。"
+  },
+  "m_stopped_118y86m": {
+    "message": "已停止"
+  },
+  "m_synced_1j3fnt7": {
+    "message": "已同步"
+  },
+  "m_synchronized_1sm1t8b": {
+    "message": "已同步"
+  },
+  "m_target_ip_1_1d83qro": {
+    "message": "目標 IP：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_target_port_1_1uw5o2y": {
+    "message": "目標連接埠：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_the_extension_background_is_unavaila_fdxa7": {
+    "message": "擴充套件背景程式無法使用。"
+  },
+  "m_unconfirmed_126zmar": {
+    "message": "未確認"
+  },
+  "m_unsynced_wb4tns": {
+    "message": "尚未同步"
+  },
+  "m_1_of_2_entries_1pfbsjv": {
+    "message": "顯示 $arg2$ 筆中的 $arg1$ 筆",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_1_port_2_1des101": {
+    "message": "$arg1$ 連接埠 $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_1_rules_2_mappings_helper_3_logs_4_10c6oz9": {
+    "message": "$arg1$ 條規則 · $arg2$ 筆對應 · Helper $arg3$ · 記錄$arg4$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "m_1_2_nodes_3_rules_4_mappings_mode_af_1yyjobx": {
+    "message": "$arg1$ → $arg2$ 個節點、$arg3$ 條規則、$arg4$ 筆對應\n匯入後的模式：$arg5$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      },
+      "arg5": {
+        "content": "$5"
+      }
+    }
+  },
+  "m_action_1_2_1t1muo4": {
+    "message": "動作：$arg1$$arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_connected_http_1_120vo0u": {
+    "message": "已連線 · HTTP $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_delete_1_ffni1x": {
+    "message": "刪除「$arg1$」？",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_failed_1_18j588s": {
+    "message": "失敗 · $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_helper_1_2_3_1c2kqs9": {
+    "message": "Helper $arg1$ · $arg2$ · $arg3$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "m_helper_1_2_6zroyh": {
+    "message": "Helper：$arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_mapping_1_jpfbvs": {
+    "message": "對應：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_normalized_target_1_h3u4gs": {
+    "message": "正規化目標：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_path_1_12vec97": {
+    "message": "路徑：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_rebind_to_1_3nsjqj": {
+    "message": "重新繫結至 $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_rule_1_priority_2_79olyh": {
+    "message": "規則：$arg1$ · 優先順序 $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_1_is_used_by_2_rule_s_3_vxlyqu": {
+    "message": "「$arg1$」由 $arg2$ 條規則$arg3$參照。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "m_and_the_default_action_1wlfgh0": {
+    "message": "及預設動作"
+  },
+  "m_default_port_2c4ug8": {
+    "message": " · 預設連接埠"
+  },
+  "m_on_qvtz3k": {
+    "message": "開啟"
+  },
+  "m_off_3tlu3u": {
+    "message": "關閉"
+  },
+  "m_idle_jbuwmr": {
+    "message": "待連線"
+  },
+  "m_connected_ye8ewg": {
+    "message": "已連線"
+  },
+  "m_unavailable_1okhrqh": {
+    "message": "無法使用"
+  },
+  "m_yes_1dudzcg": {
+    "message": "是"
+  },
+  "m_no_r5wqai": {
+    "message": "否"
+  },
+  "m_replace_the_current_configuration_wi_gna0rk": {
+    "message": "要以此檔案取代目前組態嗎？"
+  },
+  "m_install_the_linux_helper_with_the_us_unlfod": {
+    "message": "請使用使用者層級安裝指令碼安裝 Linux Helper，再選擇「檢查 Helper」。"
+  },
+  "m_helper_installation_guide_shgr0z": {
+    "message": "Helper 安裝指南"
+  },
+  "m_extension_version_4apt76": {
+    "message": "擴充套件版本"
+  },
+  "m_browser_13dzmen": {
+    "message": "瀏覽器"
+  },
+  "m_browser_version_1vo5x3j": {
+    "message": "瀏覽器版本"
+  },
+  "m_effective_mode_1fl7irh": {
+    "message": "實際模式"
+  },
+  "m_proxy_control_1upe9ii": {
+    "message": "代理控制"
+  },
+  "m_proxy_permission_1i4rlda": {
+    "message": "代理權限"
+  },
+  "m_host_access_gghdc3": {
+    "message": "網站存取"
+  },
+  "m_private_window_access_1ygt52y": {
+    "message": "隱私視窗存取"
+  },
+  "m_request_blocking_1op5tvp": {
+    "message": "請求封鎖"
+  },
+  "m_nodes_1piw64a": {
+    "message": "節點"
+  },
+  "m_enabled_rules_n9hp9p": {
+    "message": "已啟用規則"
+  },
+  "m_enabled_mappings_1sl66zh": {
+    "message": "已啟用對應"
+  },
+  "m_native_connection_1ow27wa": {
+    "message": "原生連線"
+  },
+  "m_helper_version_yy5e1l": {
+    "message": "Helper 版本"
+  },
+  "m_proxy_running_o60bk8": {
+    "message": "代理執行狀態"
+  },
+  "m_mapping_sync_quif7c": {
+    "message": "對應同步"
+  },
+  "m_logging_rq08xq": {
+    "message": "記錄請求"
+  },
+  "m_last_error_1a7xgo3": {
+    "message": "最近一次錯誤"
+  },
+  "m_decision_recorded_1cfo63t": {
+    "message": "已記錄決策"
+  },
+  "m_request_completed_8nbdl7": {
+    "message": "請求已完成"
+  },
+  "m_request_failed_1w9e247": {
+    "message": "請求失敗"
+  },
+  "m_request_rejected_132e6cs": {
+    "message": "請求已封鎖"
+  },
+  "m_mapping_unavailable_1gup18b": {
+    "message": "對應無法使用"
+  },
+  "m_proxy_failure_fis7f9": {
+    "message": "代理失敗"
+  },
+  "m_tls_failure_e1gs38": {
+    "message": "TLS 失敗"
+  },
+  "m_network_failure_1m91gfb": {
+    "message": "網路失敗"
+  },
+  "m_controllable_17t869m": {
+    "message": "可以控制"
+  },
+  "m_controlled_by_this_extension_xkdaat": {
+    "message": "由此擴充套件控制"
+  },
+  "m_controlled_by_another_extension_1vkv3ui": {
+    "message": "由其他擴充套件控制"
+  },
+  "m_not_controllable_1kosxfx": {
+    "message": "無法控制"
+  },
+  "m_could_not_complete_the_operation_gr6bni": {
+    "message": "無法完成操作。"
+  },
+  "m_firefox_did_not_apply_the_direct_set_1rokfpk": {
+    "message": "Firefox 未套用直接連線設定。"
+  },
+  "m_the_browser_rejected_the_proxy_setti_quje3o": {
+    "message": "瀏覽器拒絕變更代理設定。"
+  },
+  "m_native_helper_disconnected_or_could__1clvkwe": {
+    "message": "原生 Helper 已中斷或找不到。請安裝後再檢查。"
+  },
+  "m_native_helper_timed_out_check_the_in_4kccyc": {
+    "message": "等待原生 Helper 逾時。請檢查安裝並重新連線。"
+  },
+  "m_helper_version_1_is_incompatible_ins_1oj0sza": {
+    "message": "Helper $arg1$ 不相容。請安裝 Helper $arg2$ 並重新啟動擴充套件。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_helper_configuration_could_not_be_sy_11b4pbk": {
+    "message": "無法同步 Helper 組態。"
+  },
+  "m_could_not_start_the_local_proxy_list_1rue5ld": {
+    "message": "無法啟動本機代理監聽。"
+  },
+  "m_start_and_synchronize_the_helper_fir_1wn9i7f": {
+    "message": "請先啟動並同步 Helper。"
+  },
+  "m_enter_an_http_s_url_without_credenti_9zexm7": {
+    "message": "請輸入不含認證資料的 HTTP(S) 網址。"
+  },
+  "m_the_url_must_match_the_enabled_mappi_ie5byd": {
+    "message": "網址必須符合已啟用的對應網域。"
+  },
+  "m_connection_test_timed_out_zgfknq": {
+    "message": "連線測試逾時。"
+  },
+  "m_proxy_connection_or_tls_verification_1q4y3pn": {
+    "message": "代理連線或 TLS 驗證失敗。"
+  },
+  "m_the_helper_rejected_the_supplied_con_12uc0r3": {
+    "message": "Helper 拒絕提供的組態。"
+  },
+  "m_unable_to_send_a_message_to_the_help_14bla51": {
+    "message": "無法傳送訊息給 Helper。"
+  },
+  "m_native_messaging_permission_is_requi_ncx4fi": {
+    "message": "需要原生訊息傳遞權限。"
+  },
+  "m_this_proxy_node_no_longer_exists_1xkzsqp": {
+    "message": "此代理節點已不存在。"
+  },
+  "m_invalid_configuration_json_bycp2i": {
+    "message": "組態 JSON 無效。"
+  },
+  "m_invalid_or_unsupported_configuration_wprz2": {
+    "message": "組態版本無效或不受支援。"
+  },
+  "m_invalid_configuration_lists_nkxyo7": {
+    "message": "組態清單無效。"
+  },
+  "m_invalid_ui_theme_1m4fav7": {
+    "message": "介面佈景主題無效。"
+  },
+  "m_choose_merge_or_replace_niuomp": {
+    "message": "請選擇合併或取代。"
+  },
+  "m_conflicting_mapping_for_1_edit_the_i_ld0jft": {
+    "message": "$arg1$ 的對應衝突。請編輯匯入檔案或選擇取代。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_enter_a_valid_domain_1amdjmm": {
+    "message": "請輸入有效的網域。"
+  },
+  "m_enter_an_ipv_1_address_or_cidr_range_1xizyvw": {
+    "message": "請輸入 IPv$arg1$ 位址或 CIDR 範圍。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_enter_a_url_with_a_hostname_17ybhgz": {
+    "message": "請輸入含主機名稱的網址。"
+  },
+  "m_enter_a_proxy_hostname_or_ip_address_1ujv0il": {
+    "message": "請輸入代理主機名稱或 IP 位址。"
+  },
+  "m_enter_a_valid_ipv6_address_vv0z6l": {
+    "message": "請輸入有效的 IPv6 位址。"
+  },
+  "m_enter_a_valid_dotted_decimal_ipv4_ad_1ct557p": {
+    "message": "請輸入有效的點分十進位 IPv4 位址。"
+  },
+  "m_enter_a_valid_hostname_without_a_sch_iq7czw": {
+    "message": "請輸入有效的主機名稱，無須通訊協定、連接埠或路徑。"
+  },
+  "m_enter_a_name_of_1_80_characters_17eygm8": {
+    "message": "請輸入 1 至 80 個字元的名稱。"
+  },
+  "m_choose_http_https_or_socks5_1clp1eu": {
+    "message": "請選擇 HTTP、HTTPS 或 SOCKS5。"
+  },
+  "m_enter_a_whole_port_number_from_1_to__1fiysk1": {
+    "message": "請輸入 1 至 65535 之間的連接埠號碼。"
+  },
+  "m_enter_a_mapping_name_of_1_80_charact_pl418q": {
+    "message": "請輸入 1 至 80 個字元的對應名稱。"
+  },
+  "m_enter_a_literal_ipv4_or_ipv6_address_eu82do": {
+    "message": "請輸入字面 IPv4 或 IPv6 位址。"
+  },
+  "m_enter_a_port_from_1_to_65535_or_leav_zj6et6": {
+    "message": "請輸入 1 至 65535 之間的連接埠號碼，或留白。"
+  },
+  "m_invalid_mapping_state_1mr3wmr": {
+    "message": "對應狀態無效。"
+  },
+  "m_this_mapping_no_longer_exists_1mobs8x": {
+    "message": "此對應已不存在。"
+  },
+  "m_remove_or_rebind_rules_using_this_ma_p33y17": {
+    "message": "請先移除或重新繫結參照此對應的規則，再刪除對應。"
+  },
+  "m_remove_or_rebind_rules_using_this_ma_1ua9oit": {
+    "message": "請先移除或重新繫結參照此對應的規則，再變更網域。"
+  },
+  "m_this_domain_already_has_a_mapping_ch_633wrw": {
+    "message": "此網域已有對應。請為副本選擇其他網域。"
+  },
+  "m_the_mapping_limit_is_2_000_1cuku1l": {
+    "message": "對應上限為 2,000 筆。"
+  },
+  "m_enter_a_domain_keyword_jfzl55": {
+    "message": "請輸入網域關鍵字。"
+  },
+  "m_choose_a_rule_action_ktjvjf": {
+    "message": "請選擇規則動作。"
+  },
+  "m_map_requires_an_exact_domain_rule_1mxjgkj": {
+    "message": "MAP 需要精確比對的 DOMAIN 規則。"
+  },
+  "m_choose_an_existing_proxy_node_17gmdzm": {
+    "message": "請選擇現有代理節點。"
+  },
+  "m_enter_a_rule_name_of_1_80_characters_avr682": {
+    "message": "請輸入 1 至 80 個字元的規則名稱。"
+  },
+  "m_choose_a_match_type_11no4fs": {
+    "message": "請選擇比對類型。"
+  },
+  "m_the_match_value_is_too_long_elbfzq": {
+    "message": "比對值過長。"
+  },
+  "m_choose_an_existing_mapping_with_the__tjkb8k": {
+    "message": "請選擇網域完全相同的現有對應。"
+  },
+  "m_duplicate_or_missing_node_id_10imc1w": {
+    "message": "節點 ID 重複或遺失。"
+  },
+  "m_this_configuration_requires_a_newer__18h38eg": {
+    "message": "此組態需要較新版本的擴充套件。"
+  },
+  "m_invalid_mode_or_selected_node_ets9q7": {
+    "message": "模式或選定節點無效。"
+  },
+  "m_duplicate_or_missing_mapping_id_or_d_jrclv5": {
+    "message": "對應 ID 或網域重複或遺失。"
+  },
+  "m_duplicate_or_missing_rule_id_5m9a1q": {
+    "message": "規則 ID 重複或遺失。"
+  },
+  "m_unknown_theme_99fzsu": {
+    "message": "未知的佈景主題。"
+  },
+  "m_unknown_language_4cy849": {
+    "message": "未知語言。"
+  },
+  "m_unknown_proxy_mode_14jb1yq": {
+    "message": "未知的代理模式。"
+  },
+  "m_select_a_proxy_node_in_settings_befo_18k1h70": {
+    "message": "請先在設定中選取代理節點，再啟用全域模式。"
+  },
+  "m_this_node_no_longer_exists_1o5njt9": {
+    "message": "此節點已不存在。"
+  },
+  "m_switch_modes_or_select_another_node__idbzv3": {
+    "message": "請切換模式或選取其他節點，再刪除目前節點。"
+  },
+  "m_rebind_or_disable_rules_that_use_thi_1m26gd3": {
+    "message": "請重新繫結或停用參照此節點的規則。"
+  },
+  "m_this_rule_no_longer_exists_1f9uss3": {
+    "message": "此規則已不存在。"
+  },
+  "m_invalid_move_sazlwp": {
+    "message": "無效的移動動作。"
+  },
+  "m_unknown_action_qozlw5": {
+    "message": "未知的動作。"
+  },
+  "m_unknown_helper_command_12xt07w": {
+    "message": "未知的 Helper 指令。"
+  },
+  "extension_description": {
+    "message": "管理代理節點、網路規則與本機網域對應。"
+  }
+}

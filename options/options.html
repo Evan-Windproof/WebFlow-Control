@@ -146,10 +146,14 @@
       <div class="default-form">
         <button type="button" id="config-export">Export configuration</button>
         <label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <label>Language<select id="language"><option value="system">Follow browser</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option></select></label>
       </div>
     </section>
     <section class="panel section" id="diagnostics" aria-labelledby="diagnostics-heading">
       <h2 id="diagnostics-heading">Diagnostics</h2>
+      <p class="muted helper-guide">Install the Linux Helper with the user-level installer, then select Check Helper.
+        <a href="https://github.com/Evan-Windproof/WebFlow-Control#install-the-helper-on-linux" target="_blank" rel="noreferrer">Helper installation guide</a>
+      </p>
       <div class="actions">
         <button type="button" data-helper="start">Start Helper</button><button type="button" data-helper="stop">Stop Helper</button>
         <button type="button" data-helper="status">Check Helper</button>

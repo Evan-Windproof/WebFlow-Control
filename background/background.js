@@ -25,7 +25,13 @@ function enqueue(operation) {
   return work;
 }
 
-async function access() {
+let accessInFlight;
+function access() {
+  accessInFlight ??= readAccess().finally(() => { accessInFlight = null; });
+  return accessInFlight;
+}
+
+async function readAccess() {
   const [proxy, hosts, privateAllowed, blocking] = await Promise.all([
     browser.permissions.contains({ permissions: ["proxy"] }),
     browser.permissions.contains(HOST_ACCESS),
@@ -81,9 +87,9 @@ async function snapshot() {
   const state = await access();
   const effective = effectiveMode(state);
   const issue = (await session.get(errorKey))[errorKey] ?? null;
-  const logState = await logs.get();
+  const logging = await logs.enabled();
   return { config, access: state, effective, settingsIssue, issue,
-    helper: helper.state(), logging: logState.enabled };
+    helper: helper.state(), logging };
 }
 
 const ready = enqueue(async () => {
@@ -250,7 +256,10 @@ async function helperCommand(message) {
 }
 
 browser.runtime.onMessage.addListener((message, sender) => {
-  if (sender.id !== browser.runtime.id || !message || typeof message.action !== "string") return undefined;
+  if (sender.id !== browser.runtime.id || !message || Array.isArray(message) ||
+      typeof message.action !== "string") return undefined;
+  if (sender.url && !["options/options.html", "popup/popup.html"].some(page =>
+    sender.url.split(/[?#]/, 1)[0] === browser.runtime.getURL(page))) return undefined;
   const success = data => ({ ok: true, data });
   const fail = error => ({ ok: false, error: error.message || "Could not update the extension." });
   if (["helper", "testConnection"].includes(message.action)) {

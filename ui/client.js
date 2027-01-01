@@ -1,4 +1,5 @@
-export const modeNames = { system: "System", direct: "Direct", global: "Global", rule: "Rule", unknown: "Unconfirmed" };
+import { t } from "./i18n.js";
+export const modeNames = { system: t("System"), direct: t("Direct"), global: t("Global"), rule: t("Rule"), unknown: t("Unconfirmed") };
 export const typeNames = { http: "HTTP", https: "HTTPS", socks5: "SOCKS5" };
 
 export function endpoint(node) {

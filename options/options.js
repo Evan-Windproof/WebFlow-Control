@@ -1,3 +1,4 @@
+import { t, localizeError, reloadOnLanguageChange } from "../ui/i18n.js";
 import { renderTools } from "./phase3-ui.js";
 import { renderRuleSettings } from "./rules-ui.js";
 import { call, endpoint } from "../ui/client.js";
@@ -26,8 +27,8 @@ function setEditor(node) {
   inputs.type.value = node?.type ?? "http";
   inputs.port.value = node?.port ?? "";
   inputs.host.value = node?.host ?? "";
-  heading.textContent = node ? "Edit node" : "Add a node";
-  save.textContent = node ? "Save changes" : "Add node";
+  heading.textContent = node ? t("Edit node") : t("Add a node");
+  save.textContent = node ? t("Save changes") : t("Add node");
   cancel.hidden = !node;
 }
 
@@ -44,14 +45,14 @@ async function deletion(node) {
   const { config } = state;
   const count = config.rules.filter(rule => rule.nodeId === node.id).length;
   const usedByDefault = config.defaultAction.nodeId === node.id;
-  if (!count && !usedByDefault) return window.confirm(`Delete “${node.name}”?`) ? {} : null;
   const dialog = document.getElementById("node-delete-dialog");
   const select = document.getElementById("node-replacement");
+  select.closest("label").hidden = !count && !usedByDefault;
   document.getElementById("node-delete-note").textContent =
-    `“${node.name}” is used by ${count} rule(s)${usedByDefault ? " and the default action" : ""}.`;
-  select.replaceChildren(new Option(usedByDefault ? "Disable affected rules and reset default to System" :
-    "Disable affected rules", ""), ...config.nodes.filter(other => other.id !== node.id)
-    .map(other => new Option(`Rebind to ${other.name}`, other.id)));
+    count || usedByDefault ? t("“$1” is used by $2 rule(s)$3.", node.name, count, usedByDefault ? t(" and the default action") : "") : t("Delete “$1”?", node.name);
+  select.replaceChildren(new Option(usedByDefault ? t("Disable affected rules and reset default to System") :
+    t("Disable affected rules"), ""), ...config.nodes.filter(other => other.id !== node.id)
+    .map(other => new Option(t("Rebind to $1", other.name), other.id)));
   dialog.returnValue = "cancel";
   const closed = new Promise(resolve => dialog.addEventListener("close", resolve, { once: true }));
   dialog.showModal();
@@ -76,7 +77,7 @@ function render() {
     radio.name = "default-node";
     radio.dataset.focus = node.id;
     radio.checked = config.selectedId === node.id;
-    radio.addEventListener("change", () => void update("selectNode", { id: node.id }, "Default node selected.", node.id));
+    radio.addEventListener("change", () => void update("selectNode", { id: node.id }, t("Default node selected."), node.id));
     const name = document.createElement("span");
     name.textContent = node.name;
     const address = document.createElement("small");
@@ -86,15 +87,15 @@ function render() {
 
     const actions = document.createElement("div");
     actions.className = "actions";
-    const edit = button("Edit", node.name, () => {
+    const edit = button(t("Edit"), node.name, () => {
       setEditor(node);
       inputs.name.focus();
     });
     edit.dataset.focus = `edit-${node.id}`;
-    const remove = button("Delete", node.name, async () => {
+    const remove = button(t("Delete"), node.name, async () => {
       const choice = await deletion(node);
       if (!choice) return;
-      if (await update("deleteNode", { id: node.id, ...choice }, "Node deleted.")) {
+      if (await update("deleteNode", { id: node.id, ...choice }, t("Node deleted."))) {
         if (editing === node.id) setEditor(null);
         inputs.name.focus();
       } else {
@@ -124,7 +125,7 @@ async function update(action, values, message, focusId) {
     notify(message);
     success = true;
   } catch (error) {
-    notify(error.message, true);
+    notify(localizeError(error), true);
   } finally {
     busy = false;
     render();
@@ -136,7 +137,7 @@ async function update(action, values, message, focusId) {
 form.addEventListener("submit", async event => {
   event.preventDefault();
   const node = Object.fromEntries(new FormData(form));
-  if (await update("saveNode", { id: editing, node }, editing ? "Changes saved." : "Node added.")) {
+  if (await update("saveNode", { id: editing, node }, editing ? t("Changes saved.") : t("Node added."))) {
     setEditor(null);
   }
   inputs.name.focus();
@@ -146,12 +147,13 @@ cancel.addEventListener("click", () => {
   setEditor(null);
   restoreFocus(focusId);
 });
+reloadOnLanguageChange();
 document.getElementById("version").textContent = browser.runtime.getManifest().version;
 try {
   state = await call("getState");
   render();
 } catch (error) {
-  notify(error.message, true);
+  notify(localizeError(error), true);
 }
 browser.storage.onChanged.addListener(async (changes, area) => {
   if (area !== "local" || !changes.proxyConfig || busy) return;
@@ -162,6 +164,6 @@ browser.storage.onChanged.addListener(async (changes, area) => {
       render();
     }
   } catch (error) {
-    notify(error.message, true);
+    notify(localizeError(error), true);
   }
 });

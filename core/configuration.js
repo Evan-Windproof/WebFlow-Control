@@ -9,14 +9,17 @@ export function parseConfiguration(text) {
   if (typeof text !== "string" || text.length > 1024 * 1024) throw new Error("Choose a JSON file up to 1 MiB.");
   let data;
   try { data = JSON.parse(text); } catch { throw new Error("Invalid configuration JSON."); }
-  if (!data || ![undefined, 1, 2, 3].includes(data.version) || !Array.isArray(data.nodes) ||
+  if (!data || ![undefined, 1, 2, 3, 4].includes(data.version) || !Array.isArray(data.nodes) ||
       (data.version >= 2 && (!Array.isArray(data.rules) || !data.defaultAction)) ||
-      (data.version === 3 && !Array.isArray(data.mappings))) {
+      (data.version >= 3 && !Array.isArray(data.mappings))) {
     throw new Error("Invalid or unsupported configuration version.");
   }
   if ((data.rules != null && !Array.isArray(data.rules)) ||
       (data.mappings != null && !Array.isArray(data.mappings))) throw new Error("Invalid configuration lists.");
   if (data.ui && !["system", "light", "dark"].includes(data.ui.theme)) throw new Error("Invalid UI theme.");
+  if (data.ui?.language != null && !["system", "en", "zh-CN", "zh-TW"].includes(data.ui.language)) {
+    throw new Error("Unknown language.");
+  }
   return normalize(data, true);
 }
 

@@ -10,3 +10,6 @@ dl div { display: grid; grid-template-columns: 6.5rem minmax(0,1fr); gap: .5rem;
 dt { color: var(--muted); }
 dd { margin: 0; overflow-wrap: anywhere; }
 .modes { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .35rem; }
+
+#features { margin-top: .35rem; overflow-wrap: anywhere; }
+.modes button { min-width: 0; padding-inline: .3rem; overflow-wrap: anywhere; }

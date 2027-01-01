@@ -57,13 +57,48 @@ export function validateRule(input, nodes, mappings = []) {
 export function compileRules(config) {
   const nodes = new Map(config.nodes.map(node => [node.id, node]));
   const mappings = new Map((config.mappings ?? []).map(mapping => [mapping.id, mapping]));
-  const compiled = (config.rules ?? []).flatMap((rule, index) => {
-    if (!rule.enabled) return [];
+  const exact = new Map();
+  const suffix = new Map();
+  const other = [];
+  let fallback;
+  for (const [index, rule] of (config.rules ?? []).entries()) {
+    if (!rule.enabled) continue;
+    const entry = { rule, priority: index + 1 };
+    if (rule.type === "MATCH") {
+      fallback = entry;
+      break; // Later rules are unreachable.
+    }
+    if (rule.type === "DOMAIN" || rule.type === "DOMAIN-SUFFIX") {
+      const entries = rule.type === "DOMAIN" ? exact : suffix;
+      const value = normalizeDomain(rule.value);
+      if (!entries.has(value)) entries.set(value, entry);
+      continue;
+    }
     const type = types.get(rule.type);
-    return [{ rule, priority: index + 1, matches: type.matches, value: type.prepare(rule.value) }];
-  });
+    other.push({ ...entry, matches: type.matches, value: type.prepare(rule.value) });
+  }
+
   function match(target) {
-    const entry = compiled.find(({ matches, value }) => matches(target, value));
+    let entry = fallback;
+    function consider(candidate) {
+      if (candidate && (!entry || candidate.priority < entry.priority)) entry = candidate;
+    }
+    if (!target.ip) {
+      consider(exact.get(target.host));
+      for (let name = target.host; name;) {
+        consider(suffix.get(name));
+        const dot = name.indexOf(".");
+        if (dot < 0) break;
+        name = name.slice(dot + 1);
+      }
+    }
+    for (const candidate of other) {
+      if (entry && candidate.priority >= entry.priority) break;
+      if (candidate.matches(target, candidate.value)) {
+        entry = candidate;
+        break;
+      }
+    }
     const { action, nodeId } = entry?.rule ?? config.defaultAction ?? SYSTEM_ACTION;
     return { host: target.host, rule: entry?.rule ?? null, priority: entry?.priority ?? null,
       action, node: nodes.get(nodeId) ?? null,

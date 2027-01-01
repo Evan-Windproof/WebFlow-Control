@@ -94,7 +94,7 @@ test("Native Messaging verifies revision, invalidates pending changes and closes
       postMessage: message => {
         if (message.action === "sync") revision = message.revision;
         if (message.action === "start") running = true;
-        queueMicrotask(() => onMessage({ id: message.id, ok: true, revision, version: "0.3.0",
+        queueMicrotask(() => onMessage({ id: message.id, ok: true, revision, version: "1.0.0",
           port: running ? 3456 : 0, authorization: "Basic token" }));
       }
     })
