@@ -11,10 +11,14 @@ export function filterLogs(records, { search = "", action = "", nodeId = "" } = 
 export function networkLogs(session, capacity = 300) {
   let pending = Promise.resolve();
   let state;
+  const recordsById = new Map();
   const index = new Map();
   function run(operation) {
     const task = pending.then(async () => {
-      if (!state) state = (await session.get("networkLogs")).networkLogs ?? { enabled: false, records: [] };
+      if (!state) {
+        state = (await session.get("networkLogs")).networkLogs ?? { enabled: false, records: [] };
+        for (const record of state.records) recordsById.set(record.id, record);
+      }
       return operation();
     });
     pending = task.catch(() => {});
@@ -22,6 +26,7 @@ export function networkLogs(session, capacity = 300) {
   }
   const save = () => session.set({ networkLogs: state });
   return {
+    enabled: () => run(() => state.enabled),
     get: () => run(() => ({ ...state, records: [...state.records].reverse() })),
     setEnabled: enabled => run(async () => {
       state.enabled = enabled === true;
@@ -31,11 +36,13 @@ export function networkLogs(session, capacity = 300) {
     clear: () => run(async () => {
       state.records = [];
       index.clear();
+      recordsById.clear();
       await save();
     }),
     record(details, decision, outcome) {
+      if (details.incognito || !details.url || state?.enabled === false) return Promise.resolve();
       return run(async () => {
-        if (!state.enabled || details.incognito || !details.url) return;
+        if (!state.enabled) return;
         const url = new URL(details.url);
         if (!["http:", "https:", "ws:", "wss:"].includes(url.protocol)) return;
         const { host } = requestHost(details.url);
@@ -48,18 +55,20 @@ export function networkLogs(session, capacity = 300) {
           status: outcome ?? "decision", error: outcome === "mapping_unavailable" ? outcome : null
         };
         state.records.push(record);
-        if (state.records.length > capacity) state.records.shift();
+        recordsById.set(record.id, record);
+        if (state.records.length > capacity) recordsById.delete(state.records.shift().id);
         if (!outcome && details.requestId) index.set(details.requestId, record.id);
         if (index.size > capacity) index.delete(index.keys().next().value);
         await save();
       });
     },
     outcome(details, failed) {
+      if (details.incognito || state?.enabled === false) return Promise.resolve();
       return run(async () => {
         if (!state.enabled || details.incognito) return;
         const id = index.get(details.requestId);
         index.delete(details.requestId);
-        const record = state.records.find(entry => entry.id === id);
+        const record = recordsById.get(id);
         if (!record) return;
         record.status = failed ? "failed" : "completed";
         record.httpStatus = failed ? null : details.statusCode ?? null;

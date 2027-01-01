@@ -22,7 +22,7 @@ export function normalize(value, strict = false) {
   }
   const selectedId = ids.has(value?.selectedId) ? value.selectedId : null;
   const mode = MODES.includes(value?.mode) ? value.mode : "system";
-  if (value?.version != null && value.version > 3) throw new Error("This configuration requires a newer extension.");
+  if (value?.version != null && value.version > 4) throw new Error("This configuration requires a newer extension.");
   if (strict && (!MODES.includes(value?.mode) || (value.selectedId != null && !selectedId) ||
       (mode === "global" && !selectedId))) throw new Error("Invalid mode or selected node.");
   const mappings = [];
@@ -62,8 +62,9 @@ export function normalize(value, strict = false) {
   } catch (error) {
     invalid(error);
   }
-  return { version: 3, nodes, selectedId, mode, rules, defaultAction, mappings,
-    ui: { theme: ["light", "dark"].includes(value?.ui?.theme) ? value.ui.theme : "system" } };
+  return { version: 4, nodes, selectedId, mode, rules, defaultAction, mappings,
+    ui: { theme: ["light", "dark"].includes(value?.ui?.theme) ? value.ui.theme : "system",
+      language: ["en", "zh-CN", "zh-TW"].includes(value?.ui?.language) ? value.ui.language : "system" } };
 }
 
 export async function readConfig(storage) {
@@ -88,9 +89,12 @@ export function applyAction(config, message, makeId) {
     case "deleteMapping":
     case "toggleMapping":
       return updateMappings(config, message, makeId);
+    case "setLanguage":
+      if (!["system", "en", "zh-CN", "zh-TW"].includes(message.language)) throw new Error("Unknown language.");
+      return { ...config, ui: { ...config.ui, language: message.language } };
     case "setTheme":
       if (!["system", "light", "dark"].includes(message.theme)) throw new Error("Unknown theme.");
-      return { ...config, ui: { theme: message.theme } };
+      return { ...config, ui: { ...config.ui, theme: message.theme } };
     case "setMode":
       if (!MODES.includes(message.mode)) throw new Error("Unknown proxy mode.");
       if (message.mode === "global" && !selectedNode(config)) {

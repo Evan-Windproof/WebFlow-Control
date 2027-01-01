@@ -1,0 +1,1022 @@
+{
+  "m_manage_proxy_profiles_network_rules__1eg8t9c": {
+    "message": "Manage proxy profiles, network rules, and local domain mappings."
+  },
+  "m_settings_webflow_control_g1o6xu": {
+    "message": "Settings · WebFlow Control"
+  },
+  "m_settings_ktdb8o": {
+    "message": "Settings"
+  },
+  "m_settings_sections_htmx84": {
+    "message": "Settings sections"
+  },
+  "m_current_proxy_status_1o6ud7k": {
+    "message": "Current proxy status"
+  },
+  "m_reading_browser_settings_uxjjsu": {
+    "message": "Reading browser settings…"
+  },
+  "m_selected_mode_1pwaslb": {
+    "message": "Selected mode"
+  },
+  "m_selected_node_7x3qu0": {
+    "message": "Selected node"
+  },
+  "m_proxy_mode_2a0yvy": {
+    "message": "Proxy mode"
+  },
+  "m_system_13qbhrw": {
+    "message": "System"
+  },
+  "m_direct_yefnp8": {
+    "message": "Direct"
+  },
+  "m_global_rrldxq": {
+    "message": "Global"
+  },
+  "m_rule_yi4uer": {
+    "message": "Rule"
+  },
+  "m_open_settings_5bx4nq": {
+    "message": "Open settings"
+  },
+  "m_proxy_nodes_1lp1phq": {
+    "message": "Proxy Nodes"
+  },
+  "m_proxy_nodes_1ygqqpa": {
+    "message": "Proxy nodes"
+  },
+  "m_rules_igop6o": {
+    "message": "Rules"
+  },
+  "m_hosts_1llpl10": {
+    "message": "Hosts"
+  },
+  "m_rule_tester_9fzjay": {
+    "message": "Rule Tester"
+  },
+  "m_network_logs_8foaus": {
+    "message": "Network Logs"
+  },
+  "m_configuration_7beqft": {
+    "message": "Configuration"
+  },
+  "m_diagnostics_1stxhg7": {
+    "message": "Diagnostics"
+  },
+  "m_global_mode_uses_the_selected_node_g7zvpj": {
+    "message": "Global mode uses the selected node."
+  },
+  "m_no_proxy_nodes_yet_1v6j1x": {
+    "message": "No proxy nodes yet."
+  },
+  "m_default_proxy_node_1jsgxvi": {
+    "message": "Default proxy node"
+  },
+  "m_add_a_node_gxynu5": {
+    "message": "Add a node"
+  },
+  "m_name_4el6o6": {
+    "message": "Name"
+  },
+  "m_office_proxy_ky2gcd": {
+    "message": "Office proxy"
+  },
+  "m_protocol_kmlgb9": {
+    "message": "Protocol"
+  },
+  "m_port_1qx5adi": {
+    "message": "Port"
+  },
+  "m_server_ud9alu": {
+    "message": "Server"
+  },
+  "m_add_node_15qglco": {
+    "message": "Add node"
+  },
+  "m_cancel_edit_fxkdyt": {
+    "message": "Cancel edit"
+  },
+  "m_test_connection_1ghd2fr": {
+    "message": "Test Connection"
+  },
+  "m_proxy_or_mapping_7cnjly": {
+    "message": "Proxy or mapping"
+  },
+  "m_test_url_1jqnfnc": {
+    "message": "Test URL"
+  },
+  "m_run_connection_test_xpf08m": {
+    "message": "Run connection test"
+  },
+  "m_sends_one_request_to_the_url_you_ent_1cc0kxw": {
+    "message": "Sends one request to the URL you enter through the selected path. Requires the Helper."
+  },
+  "m_rule_mode_applies_the_first_enabled__1v7f950": {
+    "message": "Rule mode applies the first enabled match from top to bottom."
+  },
+  "m_search_rules_1s43vgy": {
+    "message": "Search rules"
+  },
+  "m_name_match_action_or_node_15rpfjo": {
+    "message": "Name, match, action, or node"
+  },
+  "m_rules_in_priority_order_1mo86bp": {
+    "message": "Rules in priority order"
+  },
+  "m_add_a_rule_10wminn": {
+    "message": "Add a rule"
+  },
+  "m_match_type_3h4h6a": {
+    "message": "Match type"
+  },
+  "m_match_value_1kqovzf": {
+    "message": "Match value"
+  },
+  "m_action_2wk0tb": {
+    "message": "Action"
+  },
+  "m_proxy_node_rs9bu1": {
+    "message": "Proxy node"
+  },
+  "m_mapping_1bwkf1h": {
+    "message": "Mapping"
+  },
+  "m_enabled_17fi4vy": {
+    "message": "Enabled"
+  },
+  "m_save_rule_3w27hi": {
+    "message": "Save rule"
+  },
+  "m_default_action_5wio6w": {
+    "message": "Default action"
+  },
+  "m_save_default_km71o5": {
+    "message": "Save default"
+  },
+  "m_use_these_mappings_from_exact_domain_16xulae": {
+    "message": "Use these mappings from exact DOMAIN → MAP rules."
+  },
+  "m_search_mappings_19sdv04": {
+    "message": "Search mappings"
+  },
+  "m_add_a_mapping_1je2kh1": {
+    "message": "Add a mapping"
+  },
+  "m_domain_1gqyxox": {
+    "message": "Domain"
+  },
+  "m_target_ip_bkvvt": {
+    "message": "Target IP"
+  },
+  "m_target_port_optional_xig5ou": {
+    "message": "Target port (optional)"
+  },
+  "m_80_or_443_by_protocol_1cmpyi4": {
+    "message": "80 or 443 by protocol"
+  },
+  "m_save_mapping_yk95pi": {
+    "message": "Save mapping"
+  },
+  "m_cancel_ew9em3": {
+    "message": "Cancel"
+  },
+  "m_domain_ip_address_or_url_ho4bnc": {
+    "message": "Domain, IP address, or URL"
+  },
+  "m_test_rules_2rvely": {
+    "message": "Test rules"
+  },
+  "m_off_by_default_keeps_up_to_300_domai_1f1nfky": {
+    "message": "Off by default. Keeps up to 300 domain-level decisions in this browser session and excludes private windows."
+  },
+  "m_record_requests_zws9ai": {
+    "message": "Record requests"
+  },
+  "m_search_logs_jzd2uw": {
+    "message": "Search logs"
+  },
+  "m_refresh_28r6qc": {
+    "message": "Refresh"
+  },
+  "m_export_filtered_logs_1ho2xv9": {
+    "message": "Export filtered logs"
+  },
+  "m_clear_logs_95mcdp": {
+    "message": "Clear logs"
+  },
+  "m_json_configuration_1hqcgzp": {
+    "message": "JSON configuration"
+  },
+  "m_import_method_1nmknlh": {
+    "message": "Import method"
+  },
+  "m_merge_12ow72f": {
+    "message": "Merge"
+  },
+  "m_replace_1rhr1wj": {
+    "message": "Replace"
+  },
+  "m_preview_import_16aib38": {
+    "message": "Preview import"
+  },
+  "m_apply_import_1g5y2wo": {
+    "message": "Apply import"
+  },
+  "m_export_configuration_g4qrp1": {
+    "message": "Export configuration"
+  },
+  "m_theme_ltytua": {
+    "message": "Theme"
+  },
+  "m_light_12iob7z": {
+    "message": "Light"
+  },
+  "m_dark_j8m6w5": {
+    "message": "Dark"
+  },
+  "m_language_16us7mj": {
+    "message": "Language"
+  },
+  "m_follow_browser_1nqkyyg": {
+    "message": "Follow browser"
+  },
+  "m_start_helper_qajzed": {
+    "message": "Start Helper"
+  },
+  "m_stop_helper_rdt1yz": {
+    "message": "Stop Helper"
+  },
+  "m_check_helper_1oxrdfx": {
+    "message": "Check Helper"
+  },
+  "m_run_diagnostics_9g9j6e": {
+    "message": "Run diagnostics"
+  },
+  "m_export_report_ba8lj": {
+    "message": "Export report"
+  },
+  "m_delete_proxy_node_1h76bsq": {
+    "message": "Delete proxy node"
+  },
+  "m_rule_references_1rernjj": {
+    "message": "Rule references"
+  },
+  "m_delete_node_14kd816": {
+    "message": "Delete node"
+  },
+  "m_proxy_profiles_are_stored_on_this_br_thmo48": {
+    "message": "· Proxy profiles are stored on this browser."
+  },
+  "m_a_mapped_request_was_blocked_because_74ml1s": {
+    "message": "A mapped request was blocked because its mapping or Helper is unavailable."
+  },
+  "m_a_request_through_the_mapping_helper_1nywg4q": {
+    "message": "A request through the mapping Helper failed."
+  },
+  "m_a_request_through_this_proxy_failed__12zmq4e": {
+    "message": "A request through this proxy failed. Select the mode again to retry and clear this status."
+  },
+  "m_add_or_select_a_proxy_node_in_settin_11g0v5w": {
+    "message": "Add or select a proxy node in Settings first."
+  },
+  "m_all_actions_m6iw5z": {
+    "message": "All actions"
+  },
+  "m_all_nodes_hw8so1": {
+    "message": "All nodes"
+  },
+  "m_allow_this_extension_in_private_wind_1e5twl9": {
+    "message": "Allow this extension in private windows in about:addons, then select Direct again."
+  },
+  "m_another_extension_controls_browser_p_1ovzj54": {
+    "message": "Another extension controls browser proxy settings."
+  },
+  "m_blocked_while_mapping_or_helper_is_u_1e95j3r": {
+    "message": "Blocked while mapping or Helper is unavailable"
+  },
+  "m_browser_policy_prevents_proxy_contro_18n34y7": {
+    "message": "Browser policy prevents proxy control."
+  },
+  "m_browser_proxy_control_could_not_be_c_jgz718": {
+    "message": "Browser proxy control could not be checked."
+  },
+  "m_browser_proxy_settings_in_use_1uafvgg": {
+    "message": "Browser proxy settings in use"
+  },
+  "m_by_rule_1er741u": {
+    "message": "By rule"
+  },
+  "m_changes_saved_q304jd": {
+    "message": "Changes saved."
+  },
+  "m_choose_a_json_file_up_to_1_mib_1swglpc": {
+    "message": "Choose a JSON file up to 1 MiB."
+  },
+  "m_choose_a_mapping_l43ill": {
+    "message": "Choose a mapping"
+  },
+  "m_choose_a_node_yzvr01": {
+    "message": "Choose a node"
+  },
+  "m_choose_a_path_wu258y": {
+    "message": "Choose a path"
+  },
+  "m_configuration_imported_gzu6mf": {
+    "message": "Configuration imported."
+  },
+  "m_copy_s6g5lw": {
+    "message": "Copy"
+  },
+  "m_copy_mapping_choose_a_new_domain_1dc3jdz": {
+    "message": "Copy mapping · choose a new domain"
+  },
+  "m_default_node_selected_phiy9r": {
+    "message": "Default node selected."
+  },
+  "m_delete_oay2cq": {
+    "message": "Delete"
+  },
+  "m_direct_mode_applied_179598a": {
+    "message": "Direct mode applied"
+  },
+  "m_disable_1yka0hv": {
+    "message": "Disable"
+  },
+  "m_disable_affected_rules_sgasny": {
+    "message": "Disable affected rules"
+  },
+  "m_disable_affected_rules_and_reset_def_o0423": {
+    "message": "Disable affected rules and reset default to System"
+  },
+  "m_disabled_1h7wnc5": {
+    "message": "Disabled"
+  },
+  "m_edit_1i1lcq9": {
+    "message": "Edit"
+  },
+  "m_edit_mapping_k1m607": {
+    "message": "Edit mapping"
+  },
+  "m_edit_node_6zvck3": {
+    "message": "Edit node"
+  },
+  "m_edit_rule_1wfne7x": {
+    "message": "Edit rule"
+  },
+  "m_effective_settings_unconfirmed_1gg9tcf": {
+    "message": "Effective settings unconfirmed"
+  },
+  "m_enable_117am7i": {
+    "message": "Enable"
+  },
+  "m_firefox_reported_a_proxy_routing_err_an77ww": {
+    "message": "Firefox reported a proxy routing error."
+  },
+  "m_global_routing_enabled_4w79ph": {
+    "message": "Global routing enabled"
+  },
+  "m_local_helper_mapped_ip_7hci3i": {
+    "message": "Local Helper → mapped IP"
+  },
+  "m_mapping_settings_saved_1mqsom9": {
+    "message": "Mapping settings saved."
+  },
+  "m_matched_the_default_action_z1wmj9": {
+    "message": "Matched the default action."
+  },
+  "m_move_down_c2tjmw": {
+    "message": "Move down"
+  },
+  "m_move_up_1rvkqip": {
+    "message": "Move up"
+  },
+  "m_native_messaging_permission_was_decl_iymwik": {
+    "message": "Native messaging permission was declined."
+  },
+  "m_no_mappings_yet_15igrpn": {
+    "message": "No mappings yet."
+  },
+  "m_no_matching_mappings_1ylfp3q": {
+    "message": "No matching mappings."
+  },
+  "m_no_node_105ig8q": {
+    "message": "No node"
+  },
+  "m_no_rules_match_your_search_cg1xsl": {
+    "message": "No rules match your search."
+  },
+  "m_no_rules_yet_f4wodf": {
+    "message": "No rules yet."
+  },
+  "m_node_added_g7torr": {
+    "message": "Node added."
+  },
+  "m_node_deleted_d9d51m": {
+    "message": "Node deleted."
+  },
+  "m_none_deku7v": {
+    "message": "None"
+  },
+  "m_not_synchronized_wbenxk": {
+    "message": "Not synchronized"
+  },
+  "m_private_window_access_allowed_1rpnpqq": {
+    "message": "Private window access allowed"
+  },
+  "m_private_window_access_off_ugt6wb": {
+    "message": "Private window access off"
+  },
+  "m_proxy_permission_is_unavailable_1q4kaoe": {
+    "message": "Proxy permission is unavailable."
+  },
+  "m_request_blocking_permission_is_unava_1inwbas": {
+    "message": "Request blocking permission is unavailable."
+  },
+  "m_rule_routing_and_blocking_enabled_1syhauu": {
+    "message": "Rule routing and blocking enabled"
+  },
+  "m_rules_are_unavailable_1axvq2q": {
+    "message": "Rules are unavailable."
+  },
+  "m_rules_updated_1ydi8n7": {
+    "message": "Rules updated."
+  },
+  "m_running_j6ts6k": {
+    "message": "Running"
+  },
+  "m_running_test_1cxz15e": {
+    "message": "Running test…"
+  },
+  "m_save_changes_r69b3t": {
+    "message": "Save changes"
+  },
+  "m_select_a_node_in_settings_lfc7w8": {
+    "message": "Select a node in Settings."
+  },
+  "m_select_the_mode_again_to_request_con_4k5zqc": {
+    "message": "Select the mode again to request control."
+  },
+  "m_select_the_mode_and_grant_access_to__1a3bfho": {
+    "message": "Select the mode and grant access to all sites."
+  },
+  "m_site_access_is_required_to_observe_r_1s5yiui": {
+    "message": "Site access is required to observe requests."
+  },
+  "m_stopped_118y86m": {
+    "message": "Stopped"
+  },
+  "m_synced_1j3fnt7": {
+    "message": "Synced"
+  },
+  "m_synchronized_1sm1t8b": {
+    "message": "Synchronized"
+  },
+  "m_target_ip_1_1d83qro": {
+    "message": "Target IP: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_target_port_1_1uw5o2y": {
+    "message": "Target port: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_the_extension_background_is_unavaila_fdxa7": {
+    "message": "The extension background is unavailable."
+  },
+  "m_unconfirmed_126zmar": {
+    "message": "Unconfirmed"
+  },
+  "m_unsynced_wb4tns": {
+    "message": "Unsynced"
+  },
+  "m_1_of_2_entries_1pfbsjv": {
+    "message": "$arg1$ of $arg2$ entries",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_1_port_2_1des101": {
+    "message": "$arg1$ port $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_1_rules_2_mappings_helper_3_logs_4_10c6oz9": {
+    "message": "$arg1$ rules · $arg2$ mappings · Helper $arg3$ · Logs $arg4$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      }
+    }
+  },
+  "m_1_2_nodes_3_rules_4_mappings_mode_af_1yyjobx": {
+    "message": "$arg1$ → $arg2$ nodes, $arg3$ rules, $arg4$ mappings\nMode after import: $arg5$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      },
+      "arg4": {
+        "content": "$4"
+      },
+      "arg5": {
+        "content": "$5"
+      }
+    }
+  },
+  "m_action_1_2_1t1muo4": {
+    "message": "Action: $arg1$$arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_connected_http_1_120vo0u": {
+    "message": "Connected · HTTP $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_delete_1_ffni1x": {
+    "message": "Delete “$arg1$”?",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_failed_1_18j588s": {
+    "message": "Failed · $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_helper_1_2_3_1c2kqs9": {
+    "message": "Helper $arg1$ · $arg2$ · $arg3$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "m_helper_1_2_6zroyh": {
+    "message": "Helper: $arg1$ · $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_mapping_1_jpfbvs": {
+    "message": "Mapping: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_normalized_target_1_h3u4gs": {
+    "message": "Normalized target: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_path_1_12vec97": {
+    "message": "Path: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_rebind_to_1_3nsjqj": {
+    "message": "Rebind to $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_rule_1_priority_2_79olyh": {
+    "message": "Rule: $arg1$ · Priority $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_1_is_used_by_2_rule_s_3_vxlyqu": {
+    "message": "“$arg1$” is used by $arg2$ rule(s)$arg3$.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "m_and_the_default_action_1wlfgh0": {
+    "message": " and the default action"
+  },
+  "m_default_port_2c4ug8": {
+    "message": " · Default port"
+  },
+  "m_on_qvtz3k": {
+    "message": "On"
+  },
+  "m_off_3tlu3u": {
+    "message": "Off"
+  },
+  "m_idle_jbuwmr": {
+    "message": "Idle"
+  },
+  "m_connected_ye8ewg": {
+    "message": "Connected"
+  },
+  "m_unavailable_1okhrqh": {
+    "message": "Unavailable"
+  },
+  "m_yes_1dudzcg": {
+    "message": "Yes"
+  },
+  "m_no_r5wqai": {
+    "message": "No"
+  },
+  "m_replace_the_current_configuration_wi_gna0rk": {
+    "message": "Replace the current configuration with this file?"
+  },
+  "m_install_the_linux_helper_with_the_us_unlfod": {
+    "message": "Install the Linux Helper with the user-level installer, then select Check Helper."
+  },
+  "m_helper_installation_guide_shgr0z": {
+    "message": "Helper installation guide"
+  },
+  "m_extension_version_4apt76": {
+    "message": "Extension version"
+  },
+  "m_browser_13dzmen": {
+    "message": "Browser"
+  },
+  "m_browser_version_1vo5x3j": {
+    "message": "Browser version"
+  },
+  "m_effective_mode_1fl7irh": {
+    "message": "Effective mode"
+  },
+  "m_proxy_control_1upe9ii": {
+    "message": "Proxy control"
+  },
+  "m_proxy_permission_1i4rlda": {
+    "message": "Proxy permission"
+  },
+  "m_host_access_gghdc3": {
+    "message": "Host access"
+  },
+  "m_private_window_access_1ygt52y": {
+    "message": "Private window access"
+  },
+  "m_request_blocking_1op5tvp": {
+    "message": "Request blocking"
+  },
+  "m_nodes_1piw64a": {
+    "message": "Nodes"
+  },
+  "m_enabled_rules_n9hp9p": {
+    "message": "Enabled rules"
+  },
+  "m_enabled_mappings_1sl66zh": {
+    "message": "Enabled mappings"
+  },
+  "m_native_connection_1ow27wa": {
+    "message": "Native connection"
+  },
+  "m_helper_version_yy5e1l": {
+    "message": "Helper version"
+  },
+  "m_proxy_running_o60bk8": {
+    "message": "Proxy running"
+  },
+  "m_mapping_sync_quif7c": {
+    "message": "Mapping sync"
+  },
+  "m_logging_rq08xq": {
+    "message": "Logging"
+  },
+  "m_last_error_1a7xgo3": {
+    "message": "Last error"
+  },
+  "m_decision_recorded_1cfo63t": {
+    "message": "Decision recorded"
+  },
+  "m_request_completed_8nbdl7": {
+    "message": "Request completed"
+  },
+  "m_request_failed_1w9e247": {
+    "message": "Request failed"
+  },
+  "m_request_rejected_132e6cs": {
+    "message": "Request rejected"
+  },
+  "m_mapping_unavailable_1gup18b": {
+    "message": "Mapping unavailable"
+  },
+  "m_proxy_failure_fis7f9": {
+    "message": "Proxy failure"
+  },
+  "m_tls_failure_e1gs38": {
+    "message": "TLS failure"
+  },
+  "m_network_failure_1m91gfb": {
+    "message": "Network failure"
+  },
+  "m_controllable_17t869m": {
+    "message": "Controllable"
+  },
+  "m_controlled_by_this_extension_xkdaat": {
+    "message": "Controlled by this extension"
+  },
+  "m_controlled_by_another_extension_1vkv3ui": {
+    "message": "Controlled by another extension"
+  },
+  "m_not_controllable_1kosxfx": {
+    "message": "Not controllable"
+  },
+  "m_could_not_complete_the_operation_gr6bni": {
+    "message": "Could not complete the operation."
+  },
+  "m_firefox_did_not_apply_the_direct_set_1rokfpk": {
+    "message": "Firefox did not apply the Direct setting."
+  },
+  "m_the_browser_rejected_the_proxy_setti_quje3o": {
+    "message": "The browser rejected the proxy settings change."
+  },
+  "m_native_helper_disconnected_or_could__1clvkwe": {
+    "message": "Native Helper disconnected or could not be found. Install it and check again."
+  },
+  "m_native_helper_timed_out_check_the_in_4kccyc": {
+    "message": "Native Helper timed out. Check the installation and reconnect."
+  },
+  "m_helper_version_1_is_incompatible_ins_1oj0sza": {
+    "message": "Helper version $arg1$ is incompatible. Install Helper $arg2$ and restart the extension.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "m_helper_configuration_could_not_be_sy_11b4pbk": {
+    "message": "Helper configuration could not be synchronized."
+  },
+  "m_could_not_start_the_local_proxy_list_1rue5ld": {
+    "message": "Could not start the local proxy listener."
+  },
+  "m_start_and_synchronize_the_helper_fir_1wn9i7f": {
+    "message": "Start and synchronize the Helper first."
+  },
+  "m_enter_an_http_s_url_without_credenti_9zexm7": {
+    "message": "Enter an HTTP(S) URL without credentials."
+  },
+  "m_the_url_must_match_the_enabled_mappi_ie5byd": {
+    "message": "The URL must match the enabled mapping domain."
+  },
+  "m_connection_test_timed_out_zgfknq": {
+    "message": "Connection test timed out."
+  },
+  "m_proxy_connection_or_tls_verification_1q4y3pn": {
+    "message": "Proxy connection or TLS verification failed."
+  },
+  "m_the_helper_rejected_the_supplied_con_12uc0r3": {
+    "message": "The Helper rejected the supplied configuration."
+  },
+  "m_unable_to_send_a_message_to_the_help_14bla51": {
+    "message": "Unable to send a message to the Helper."
+  },
+  "m_native_messaging_permission_is_requi_ncx4fi": {
+    "message": "Native messaging permission is required."
+  },
+  "m_this_proxy_node_no_longer_exists_1xkzsqp": {
+    "message": "This proxy node no longer exists."
+  },
+  "m_invalid_configuration_json_bycp2i": {
+    "message": "Invalid configuration JSON."
+  },
+  "m_invalid_or_unsupported_configuration_wprz2": {
+    "message": "Invalid or unsupported configuration version."
+  },
+  "m_invalid_configuration_lists_nkxyo7": {
+    "message": "Invalid configuration lists."
+  },
+  "m_invalid_ui_theme_1m4fav7": {
+    "message": "Invalid UI theme."
+  },
+  "m_choose_merge_or_replace_niuomp": {
+    "message": "Choose Merge or Replace."
+  },
+  "m_conflicting_mapping_for_1_edit_the_i_ld0jft": {
+    "message": "Conflicting mapping for $arg1$. Edit the import or choose Replace.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_enter_a_valid_domain_1amdjmm": {
+    "message": "Enter a valid domain."
+  },
+  "m_enter_an_ipv_1_address_or_cidr_range_1xizyvw": {
+    "message": "Enter an IPv$arg1$ address or CIDR range.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "m_enter_a_url_with_a_hostname_17ybhgz": {
+    "message": "Enter a URL with a hostname."
+  },
+  "m_enter_a_proxy_hostname_or_ip_address_1ujv0il": {
+    "message": "Enter a proxy hostname or IP address."
+  },
+  "m_enter_a_valid_ipv6_address_vv0z6l": {
+    "message": "Enter a valid IPv6 address."
+  },
+  "m_enter_a_valid_dotted_decimal_ipv4_ad_1ct557p": {
+    "message": "Enter a valid dotted-decimal IPv4 address."
+  },
+  "m_enter_a_valid_hostname_without_a_sch_iq7czw": {
+    "message": "Enter a valid hostname without a scheme, port, or path."
+  },
+  "m_enter_a_name_of_1_80_characters_17eygm8": {
+    "message": "Enter a name of 1–80 characters."
+  },
+  "m_choose_http_https_or_socks5_1clp1eu": {
+    "message": "Choose HTTP, HTTPS, or SOCKS5."
+  },
+  "m_enter_a_whole_port_number_from_1_to__1fiysk1": {
+    "message": "Enter a whole port number from 1 to 65535."
+  },
+  "m_enter_a_mapping_name_of_1_80_charact_pl418q": {
+    "message": "Enter a mapping name of 1–80 characters."
+  },
+  "m_enter_a_literal_ipv4_or_ipv6_address_eu82do": {
+    "message": "Enter a literal IPv4 or IPv6 address."
+  },
+  "m_enter_a_port_from_1_to_65535_or_leav_zj6et6": {
+    "message": "Enter a port from 1 to 65535 or leave it blank."
+  },
+  "m_invalid_mapping_state_1mr3wmr": {
+    "message": "Invalid mapping state."
+  },
+  "m_this_mapping_no_longer_exists_1mobs8x": {
+    "message": "This mapping no longer exists."
+  },
+  "m_remove_or_rebind_rules_using_this_ma_p33y17": {
+    "message": "Remove or rebind rules using this mapping before deleting it."
+  },
+  "m_remove_or_rebind_rules_using_this_ma_1ua9oit": {
+    "message": "Remove or rebind rules using this mapping before changing its domain."
+  },
+  "m_this_domain_already_has_a_mapping_ch_633wrw": {
+    "message": "This domain already has a mapping. Choose a different domain for a copy."
+  },
+  "m_the_mapping_limit_is_2_000_1cuku1l": {
+    "message": "The mapping limit is 2,000."
+  },
+  "m_enter_a_domain_keyword_jfzl55": {
+    "message": "Enter a domain keyword."
+  },
+  "m_choose_a_rule_action_ktjvjf": {
+    "message": "Choose a rule action."
+  },
+  "m_map_requires_an_exact_domain_rule_1mxjgkj": {
+    "message": "MAP requires an exact DOMAIN rule."
+  },
+  "m_choose_an_existing_proxy_node_17gmdzm": {
+    "message": "Choose an existing proxy node."
+  },
+  "m_enter_a_rule_name_of_1_80_characters_avr682": {
+    "message": "Enter a rule name of 1–80 characters."
+  },
+  "m_choose_a_match_type_11no4fs": {
+    "message": "Choose a match type."
+  },
+  "m_the_match_value_is_too_long_elbfzq": {
+    "message": "The match value is too long."
+  },
+  "m_choose_an_existing_mapping_with_the__tjkb8k": {
+    "message": "Choose an existing mapping with the same exact domain."
+  },
+  "m_duplicate_or_missing_node_id_10imc1w": {
+    "message": "Duplicate or missing node ID."
+  },
+  "m_this_configuration_requires_a_newer__18h38eg": {
+    "message": "This configuration requires a newer extension."
+  },
+  "m_invalid_mode_or_selected_node_ets9q7": {
+    "message": "Invalid mode or selected node."
+  },
+  "m_duplicate_or_missing_mapping_id_or_d_jrclv5": {
+    "message": "Duplicate or missing mapping ID or domain."
+  },
+  "m_duplicate_or_missing_rule_id_5m9a1q": {
+    "message": "Duplicate or missing rule ID."
+  },
+  "m_unknown_theme_99fzsu": {
+    "message": "Unknown theme."
+  },
+  "m_unknown_language_4cy849": {
+    "message": "Unknown language."
+  },
+  "m_unknown_proxy_mode_14jb1yq": {
+    "message": "Unknown proxy mode."
+  },
+  "m_select_a_proxy_node_in_settings_befo_18k1h70": {
+    "message": "Select a proxy node in Settings before enabling Global."
+  },
+  "m_this_node_no_longer_exists_1o5njt9": {
+    "message": "This node no longer exists."
+  },
+  "m_switch_modes_or_select_another_node__idbzv3": {
+    "message": "Switch modes or select another node before deleting the active node."
+  },
+  "m_rebind_or_disable_rules_that_use_thi_1m26gd3": {
+    "message": "Rebind or disable rules that use this node."
+  },
+  "m_this_rule_no_longer_exists_1f9uss3": {
+    "message": "This rule no longer exists."
+  },
+  "m_invalid_move_sazlwp": {
+    "message": "Invalid move."
+  },
+  "m_unknown_action_qozlw5": {
+    "message": "Unknown action."
+  },
+  "m_unknown_helper_command_12xt07w": {
+    "message": "Unknown Helper command."
+  },
+  "extension_description": {
+    "message": "Manage proxy profiles, network rules, and local domain mappings."
+  }
+}

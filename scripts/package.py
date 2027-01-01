@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 manifest = root / "manifest.json"
 version = json.loads(manifest.read_text(encoding="utf-8"))["version"]
 files = [manifest, root / "LICENSE"]
-for directory in ("background", "core", "icons", "options", "popup", "ui"):
+for directory in ("_locales", "background", "core", "icons", "options", "popup", "ui"):
     files.extend(path for path in (root / directory).rglob("*") if path.is_file())
 dist = root / "dist"
 dist.mkdir(exist_ok=True)

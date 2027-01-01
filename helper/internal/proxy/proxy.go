@@ -99,8 +99,9 @@ func (p *Proxy) Start() error {
 	p.token = "Basic " + base64.StdEncoding.EncodeToString([]byte("webflow:"+hex.EncodeToString(key)))
 	server := &http.Server{Handler: p, ReadHeaderTimeout: 8 * time.Second,
 		ReadTimeout: 30 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 32768}
-	p.server, p.listener = server, listener
-	go func() { _ = server.Serve(listener) }()
+	bounded := newLimitListener(listener, 128)
+	p.server, p.listener = server, bounded
+	go func() { _ = server.Serve(bounded) }()
 	return nil
 }
 
@@ -132,8 +133,10 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	host := r.URL.Hostname()
 	if connect {
 		var err error
-		host, _, err = net.SplitHostPort(r.Host)
-		if err != nil {
+		var authorityPort string
+		host, authorityPort, err = net.SplitHostPort(r.Host)
+		port, portErr := strconv.Atoi(authorityPort)
+		if err != nil || portErr != nil || port < 1 || port > 65535 {
 			http.Error(w, "Invalid CONNECT authority", 400)
 			return
 		}
@@ -251,7 +254,7 @@ func (p *Proxy) tunnel(w http.ResponseWriter, r *http.Request, target, token str
 				break
 			}
 		}
-		if tcp, ok := dst.(*net.TCPConn); ok {
+		if tcp, ok := dst.(interface{ CloseWrite() error }); ok {
 			_ = tcp.CloseWrite()
 		}
 		done <- struct{}{}

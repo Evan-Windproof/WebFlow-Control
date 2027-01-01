@@ -52,3 +52,18 @@ section[id], .layout[id] { scroll-margin-top: 9rem; }
 .report dt { color: var(--muted); }
 .report dd { margin: 0; overflow-wrap: anywhere; }
 #host-list span { overflow-wrap: anywhere; }
+
+.settings-nav a { text-decoration-thickness: .08em; text-underline-offset: .2em; }
+.settings-nav a:focus-visible { background: var(--highlight); }
+.helper-guide { margin: .45rem 0 .85rem; }
+.helper-guide a { color: var(--accent); }
+.panel, .rule-layout > *, .default-form > *, .actions > * { min-width: 0; overflow-wrap: anywhere; }
+#node-delete-note { overflow-wrap: anywhere; }
+#feedback { min-height: 1.45em; }
+@media (max-width: 470px) {
+  main { padding: .75rem; }
+  .settings-nav { position: static; padding: .35rem; gap: .1rem; }
+  .settings-nav a { padding: .25rem .4rem; }
+  section[id], .layout[id] { scroll-margin-top: .75rem; }
+  .report { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
