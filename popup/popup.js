@@ -24,22 +24,24 @@ function render() {
   else if (access.level === "unavailable") detailText = "Browser proxy control could not be checked.";
   else if (config.mode === "direct" && !access.privateAllowed) {
     detailText = "Allow this extension in private windows in about:addons, then select Direct again.";
-  } else if (config.mode === "global" && !access.hosts) {
-    detailText = "Select Global and grant access to all sites to apply this mode.";
+  } else if (["rule", "global"].includes(config.mode) && !access.hosts) {
+    detailText = "Select the mode and grant access to all sites.";
   } else if (config.mode === "global" && !node) detailText = "Select a node in Settings.";
+  else if (config.mode === "rule" && !access.blocking) detailText = "Request blocking permission is unavailable.";
   else if (issue === "rule") detailText = "Firefox reported a proxy routing error.";
-  else if (issue === "connection") detailText = "A request through this proxy failed. Select Global again to retry and clear this status.";
+  else if (issue === "connection") detailText = "A request through this proxy failed. Select the mode again to retry and clear this status.";
   else if (effective !== config.mode) detailText = "Select the mode again to request control.";
 
   status.textContent = {
     system: "Browser proxy settings in use",
     direct: "Direct mode applied",
     global: "Global routing enabled",
+    rule: "Rule routing and blocking enabled",
     unknown: "Effective settings unconfirmed"
   }[effective];
   status.dataset.tone = detailText ? "warning" : "normal";
   document.getElementById("mode").textContent = modeNames[config.mode];
-  document.getElementById("node").textContent = node ? `${node.name} · ${endpoint(node)}` : "None";
+  document.getElementById("node").textContent = config.mode === "rule" ? "By rule" : node ? `${node.name} · ${endpoint(node)}` : "None";
   document.getElementById("scope").textContent = access.privateAllowed
     ? "Private window access allowed"
     : "Private window access off";
@@ -74,7 +76,7 @@ for (const button of buttons) {
     render();
     showError();
     try {
-      if (mode === "global" && !state.access.hosts) {
+      if (["global", "rule"].includes(mode) && !state.access.hosts) {
         await browser.permissions.request(HOST_ACCESS);
       }
       state = await call("setMode", { mode });

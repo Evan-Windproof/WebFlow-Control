@@ -5,7 +5,7 @@ import { isProxyFailure, proxyChain } from "../core/proxy.js";
 import { applyAction, readConfig, writeConfig } from "../core/storage.js";
 
 const sample = { name: " Office ", type: "http", host: "Proxy.Example", port: "8080" };
-const empty = { mode: "system", selectedId: null, nodes: [] };
+const empty = { version: 2, mode: "system", selectedId: null, nodes: [], rules: [], defaultAction: { action: "SYSTEM", nodeId: null } };
 
 test("normalize hostnames, IPv4, IPv6, and IDN", () => {
   assert.deepEqual(validateNode(sample), { name: "Office", type: "http", host: "proxy.example", port: 8080 });

@@ -1,4 +1,4 @@
-export const modeNames = { system: "System", direct: "Direct", global: "Global", unknown: "Unconfirmed" };
+export const modeNames = { system: "System", direct: "Direct", global: "Global", rule: "Rule", unknown: "Unconfirmed" };
 export const typeNames = { http: "HTTP", https: "HTTPS", socks5: "SOCKS5" };
 
 export function endpoint(node) {

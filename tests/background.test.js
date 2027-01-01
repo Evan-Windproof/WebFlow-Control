@@ -16,11 +16,14 @@ function event() {
 
 let instance = 0;
 async function start({ local = storage(), session = storage(), proxyType = "autoConfig" } = {}) {
-  const state = { privateAllowed: false, hosts: false, proxy: true, owner: null, reject: false, own: false };
+  const state = { privateAllowed: false, hosts: false, proxy: true, blocking: true, owner: null, reject: false, own: false };
   const api = {
     storage: { local, session },
     extension: { isAllowedIncognitoAccess: async () => state.privateAllowed },
-    permissions: { contains: async query => query.origins ? state.hosts : state.proxy },
+    permissions: { contains: async query => {
+      if (query.origins) return state.hosts;
+      return query.permissions.includes("webRequestBlocking") ? state.blocking : state.proxy;
+    } },
     runtime: { id: "phase1", onMessage: event() },
     proxy: {
       onRequest: event(),
@@ -40,7 +43,7 @@ async function start({ local = storage(), session = storage(), proxyType = "auto
         }
       }
     },
-    webRequest: { onErrorOccurred: event() }
+    webRequest: { onErrorOccurred: event(), onBeforeRequest: event() }
   };
   globalThis.browser = api;
   await import(`../background/background.js?instance=${instance++}`);
@@ -112,4 +115,42 @@ test("serialized messages preserve concurrent edits and persisted config survive
   const previous = await first.read("setMode", { mode: "global" });
   const second = await start({ local });
   assert.deepEqual((await second.read("getState")).config, previous.config);
+});
+
+test("Rule uses the same ordered decisions for routing and blocking and responds to permission changes", async () => {
+  const { state, api, read, request } = await start();
+  const saved = await read("saveNode", { node });
+  const id = saved.config.selectedId;
+  const add = (value, action, nodeId) => read("saveRule", {
+    rule: { name: value, type: "DOMAIN", value, action, nodeId }
+  });
+  await add("direct.example", "DIRECT");
+  await add("blocked.example", "REJECT");
+  await add("proxy.example", "PROXY", id);
+  const route = host => request({ url: `https://${host}/` });
+  const block = host => api.webRequest.onBeforeRequest.fire({ url: `https://${host}/` });
+  assert.equal((await read("setMode", { mode: "rule" })).effective, "system");
+  assert.equal(await block("blocked.example"), undefined);
+  state.hosts = true;
+  assert.equal((await read("getState")).effective, "rule");
+  assert.equal(await route("direct.example"), null);
+  assert.equal(await route("system.example"), undefined);
+  assert.deepEqual(await block("blocked.example"), { cancel: true });
+  assert.equal(await route("blocked.example"), undefined);
+  const [proxyInfo] = await route("proxy.example");
+  assert.equal(proxyInfo.type, "https");
+  api.webRequest.onErrorOccurred.fire({ url: "https://proxy.example/", proxyInfo, error: "NS_ERROR_PROXY_CONNECTION_REFUSED" });
+  assert.equal((await read("getState")).issue, "connection");
+  await add("other.example", "REJECT");
+  assert.deepEqual(await block("other.example"), { cancel: true });
+  assert.equal(await request({ url: "https://direct.example/", incognito: true }), undefined);
+  state.owner = "controlled_by_other_extensions";
+  assert.equal(await block("blocked.example"), undefined);
+  state.owner = null;
+  state.blocking = false;
+  assert.equal((await read("getState")).effective, "system");
+  assert.equal(await block("blocked.example"), undefined);
+  state.blocking = true;
+  state.hosts = false;
+  assert.equal(await route("proxy.example"), undefined);
 });

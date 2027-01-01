@@ -1,3 +1,4 @@
+import { SYSTEM_ACTION, validateAction, validateRule } from "./rules.js";
 import { MODES, validateNode } from "./validation.js";
 
 const KEY = "proxyConfig";
@@ -16,11 +17,34 @@ function normalize(value) {
   }
   const selectedId = ids.has(value?.selectedId) ? value.selectedId : null;
   const mode = MODES.includes(value?.mode) ? value.mode : "system";
-  return { nodes, selectedId, mode };
+  if (value?.version != null && value.version > 2) throw new Error("This configuration requires a newer extension.");
+  const rules = [];
+  const ruleIds = new Set();
+  for (const rule of Array.isArray(value?.rules) ? value.rules : []) {
+    if (typeof rule?.id !== "string" || !rule.id || ruleIds.has(rule.id)) continue;
+    try {
+      const normalized = rule.action === "PROXY" && !ids.has(rule.nodeId)
+        ? { ...rule, enabled: false, nodeId: null } : rule;
+      rules.push({ id: rule.id, ...validateRule(normalized, nodes) });
+      ruleIds.add(rule.id);
+    } catch {
+      // Keep valid records when an individual stored rule is malformed.
+    }
+  }
+  let defaultAction = SYSTEM_ACTION;
+  try {
+    if (value?.defaultAction) defaultAction = validateAction(value.defaultAction, nodes);
+  } catch {
+    // A missing proxy reference cannot execute as a default action.
+  }
+  return { version: 2, nodes, selectedId, mode, rules, defaultAction };
 }
 
 export async function readConfig(storage) {
-  return normalize((await storage.get(KEY))[KEY]);
+  const stored = (await storage.get(KEY))[KEY];
+  const config = normalize(stored);
+  if (stored && stored.version !== config.version) await writeConfig(storage, config);
+  return config;
 }
 
 export function writeConfig(storage, config) {
@@ -53,16 +77,61 @@ export function applyAction(config, message, makeId) {
     case "selectNode":
       if (!config.nodes.some(node => node.id === id)) throw new Error("This node no longer exists.");
       return { ...config, selectedId: id };
-    case "deleteNode":
+    case "deleteNode": {
       if (!config.nodes.some(node => node.id === id)) throw new Error("This node no longer exists.");
       if (config.mode === "global" && config.selectedId === id) {
         throw new Error("Switch modes or select another node before deleting the active node.");
       }
+      const rules = config.rules ?? [];
+      const useDefault = config.defaultAction?.nodeId === id;
+      const referenced = useDefault || rules.some(rule => rule.nodeId === id);
+      const replacement = message.replacementId;
+      if (referenced && replacement !== null &&
+          (replacement === id || !config.nodes.some(node => node.id === replacement))) {
+        throw new Error("Rebind or disable rules that use this node.");
+      }
+      const references = referenced ? {
+        rules: rules.map(rule => rule.nodeId !== id ? rule : {
+          ...rule, nodeId: replacement, enabled: replacement ? rule.enabled : false
+        }),
+        defaultAction: useDefault ? (replacement ? { action: "PROXY", nodeId: replacement } : SYSTEM_ACTION) : config.defaultAction
+      } : {};
       return {
-        ...config,
+        ...config, ...references,
         nodes: config.nodes.filter(node => node.id !== id),
         selectedId: config.selectedId === id ? null : config.selectedId
       };
+    }
+    case "setDefault":
+      return { ...config, defaultAction: validateAction(message.policy, config.nodes) };
+    case "saveRule": {
+      const rule = validateRule(message.rule, config.nodes);
+      if (id == null) return { ...config, rules: [...config.rules, { id: makeId(), ...rule }] };
+      if (!config.rules.some(entry => entry.id === id)) throw new Error("This rule no longer exists.");
+      return { ...config, rules: config.rules.map(entry => entry.id === id ? { id, ...rule } : entry) };
+    }
+    case "deleteRule":
+    case "copyRule":
+    case "toggleRule":
+    case "moveRule": {
+      const rules = [...config.rules];
+      const index = rules.findIndex(rule => rule.id === id);
+      if (index < 0) throw new Error("This rule no longer exists.");
+      const rule = rules[index];
+      if (action === "deleteRule") rules.splice(index, 1);
+      if (action === "copyRule") rules.splice(index + 1, 0, {
+        ...rule, id: makeId(), name: `${rule.name.slice(0, 73)} (copy)`
+      });
+      if (action === "toggleRule") rules[index] = {
+        id, ...validateRule({ ...rule, enabled: !rule.enabled }, config.nodes)
+      };
+      if (action === "moveRule") {
+        if (message.offset !== -1 && message.offset !== 1) throw new Error("Invalid move.");
+        const target = index + message.offset;
+        if (target >= 0 && target < rules.length) [rules[index], rules[target]] = [rules[target], rules[index]];
+      }
+      return { ...config, rules };
+    }
     default:
       throw new Error("Unknown action.");
   }

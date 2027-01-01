@@ -47,6 +47,51 @@
       </section>
     </div>
     <p id="feedback" role="status"></p>
+    <section class="panel section" aria-labelledby="rules-heading">
+      <h2 id="rules-heading">Rules</h2>
+      <p class="muted">Rule mode applies the first enabled match from top to bottom.</p>
+      <div class="rule-layout">
+        <div>
+          <label>Search rules<input type="search" id="rule-search" placeholder="Name, match, action, or node"></label>
+          <p id="rules-empty" class="empty" hidden></p>
+          <ol id="rule-list" aria-label="Rules in priority order"></ol>
+        </div>
+        <form id="rule-editor">
+          <h3 id="rule-form-heading">Add a rule</h3>
+          <label>Name<input name="name" required maxlength="80"></label>
+          <label>Match type<select name="type"></select></label>
+          <label>Match value<input name="value" maxlength="253"></label>
+          <label>Action<select name="action"></select></label>
+          <label>Proxy node<select name="nodeId"></select></label>
+          <label class="check"><input type="checkbox" name="enabled" checked> Enabled</label>
+          <div class="actions"><button class="primary" type="submit">Save rule</button>
+            <button type="button" id="rule-cancel" hidden>Cancel edit</button></div>
+        </form>
+      </div>
+      <form id="rule-default" class="default-form">
+        <label>Default action<select name="action"></select></label>
+        <label>Default proxy node<select name="nodeId"></select></label>
+        <button type="submit">Save default</button>
+      </form>
+      <p id="rules-feedback" role="status"></p>
+    </section>
+    <section class="panel section" aria-labelledby="tester-heading">
+      <h2 id="tester-heading">Rule Tester</h2>
+      <form id="rule-tester" class="default-form">
+        <label>Domain, IP address, or URL<input name="target" required placeholder="example.org"></label>
+        <button type="submit">Test rules</button>
+      </form>
+      <p id="tester-result" role="status" class="test-result"></p>
+    </section>
+    <dialog id="node-delete-dialog" aria-labelledby="node-delete-heading">
+      <form method="dialog">
+        <h2 id="node-delete-heading">Delete proxy node</h2>
+        <p id="node-delete-note"></p>
+        <label>Rule references<select id="node-replacement"></select></label>
+        <div class="actions"><button value="cancel" autofocus>Cancel</button>
+          <button value="delete">Delete node</button></div>
+      </form>
+    </dialog>
     <footer class="muted">WebFlow Control <span id="version"></span> · Proxy profiles are stored on this browser.</footer>
   </main>
 </body>

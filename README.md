@@ -1,12 +1,12 @@
 # WebFlow Control
 
-面向 Firefox 和 LibreWolf 的本地代理管理扩展。Phase 1 使用 Manifest V3、原生 JavaScript、HTML 和 CSS，运行时无第三方依赖。界面使用英文，随浏览器或系统切换浅色和深色主题。
+面向 Firefox 和 LibreWolf 的本地代理管理扩展。v0.2.0 Beta 使用 Manifest V3、原生 JavaScript、HTML 和 CSS，运行时无第三方依赖。界面使用英文，随浏览器或系统切换浅色和深色主题。
 
 ## 临时安装
 
 要求桌面版 Firefox 或 LibreWolf 140 及以上。Firefox ESR 140 可以加载扩展。LibreWolf 的隐私配置或管理员策略可能限制代理设置及隐私窗口授权。
 
-1. 取得发行测试包 `dist/webflow-control-0.1.0.zip`，或按下方命令从源代码打包。
+1. 取得发行测试包 `dist/webflow-control-0.2.0.zip`，或按下方命令从源代码打包。
 2. 在 **Firefox 或 LibreWolf** 的地址栏打开 `about:debugging#/runtime/this-firefox`。
 3. 选择 **Load Temporary Add-on…**，选择 ZIP 文件。也可解压后选择其中的 `manifest.json`。
 4. 从工具栏的扩展菜单打开 **WebFlow Control**。可将它固定到工具栏，再从弹出界面打开 **Open settings**。
@@ -21,12 +21,13 @@
 | **System** | 默认模式。释放本扩展自己的设置，使用浏览器已有的代理策略，包括手动代理、PAC、系统设置或其他扩展管理的设置。 |
 | **Direct** | 使用 `browser.proxy.settings` 设置直接连接。需要在 `about:addons` 的扩展详情中允许隐私窗口访问，并取得浏览器的代理设置控制权。修改授权后可再次点击 **Direct**。 |
 | **Global** | 要求选定节点并授权访问所有网站。使用 `browser.proxy.onRequest` 为 Firefox 允许扩展处理的请求选择代理。隐私窗口仅在获准时纳入范围。 |
+| **Rule** | 按设置页中的规则自上而下查找首条启用且命中的规则。未命中时使用默认操作，初始为 SYSTEM。需要授权访问所有网站。 |
 
 HTTP 节点通过明文连接到代理，HTTPS 节点通过 TLS 连接到代理。这两个选项描述客户端到代理服务器之间的传输协议，HTTP 和 HTTPS 目标站点都可使用这两类代理。SOCKS5 节点使用 Firefox 的 `socks` 类型，并将目标域名解析交给代理。Phase 1 节点表单提供地址和端口，代理认证管理超出本阶段范围。
 
-弹窗分别显示所选模式和当前生效状态。浏览器策略、其他扩展控制、主机授权或隐私窗口访问权限可能限制能力。Global 在 Firefox 管理的代理设置被其他扩展占用或锁定时让出控制。对于选定代理的连接错误，Global 保留节点与模式，代理链不追加浏览器原有代理或直接连接作为后备。重新选择 **Global** 可清除提示并重试。错误提示仅覆盖浏览器报告且可归因的错误，启用状态也不代表代理已通过健康检查。Firefox 不交给扩展处理的请求、受保护页面与未授权的隐私窗口遵循浏览器自身策略。
+弹窗分别显示所选模式和当前生效状态。浏览器策略、其他扩展控制、主机授权或隐私窗口访问权限可能限制能力。Global 和 Rule 在 Firefox 管理的代理设置被其他扩展占用或锁定时让出控制。对于选定代理的连接错误，Global 和 Rule 保留现有配置，代理链不追加浏览器原有代理或直接连接作为后备。重新选择当前模式可清除提示并重试。错误提示仅覆盖浏览器报告且可归因的错误，启用状态也不代表代理已通过健康检查。Firefox 不交给扩展处理的请求、受保护页面与未授权的隐私窗口遵循浏览器自身策略。
 
-节点和模式保存在 `browser.storage.local`。会话错误提示仅保存错误类别，不保存 URL、请求头、错误原文或浏览历史。扩展没有遥测，也不主动向外部服务发送探测请求。全站访问权限在启用 Global 时由用户授予，可在扩展管理器撤回。
+节点、规则、顺序、默认操作和模式保存在 `browser.storage.local`。会话错误提示仅保存错误类别，不保存 URL、请求头、错误原文或浏览历史。扩展没有遥测，也不主动向外部服务发送探测请求。全站访问权限在启用 Global 或 Rule 时由用户授予，可在扩展管理器撤回。
 
 ## 构建和检查
 
@@ -35,15 +36,15 @@ HTTP 节点通过明文连接到代理，HTTPS 节点通过 TLS 连接到代理�
 ```sh
 npm test
 npm run build
-unzip -t dist/webflow-control-0.1.0.zip
+unzip -t dist/webflow-control-0.2.0.zip
 ```
 
 可使用 Mozilla 的 `web-ext` 进一步检查打包后的扩展。使用一个新的解压目录。
 
 ```sh
-mkdir -p dist/lint-source
-unzip -o dist/webflow-control-0.1.0.zip -d dist/lint-source
-npx --yes web-ext@10.10.0 lint --source-dir dist/lint-source
+mkdir -p dist/lint-source-0.2.0
+unzip -o dist/webflow-control-0.2.0.zip -d dist/lint-source-0.2.0
+npx --yes web-ext@10.10.0 lint --source-dir dist/lint-source-0.2.0
 ```
 
 ## Firefox / LibreWolf 手动验收
@@ -62,10 +63,37 @@ npx --yes web-ext@10.10.0 lint --source-dir dist/lint-source
 
 在 `about:debugging` 移除扩展后，浏览器应恢复自身的代理策略。
 
-## Phase 1 云端验收记录
+## 规则与测试器
 
-- `npm test` 通过 9 项自动化测试，覆盖节点增删改选、地址及端口校验、持久化、代理类型、后台消息、权限与冲突处理、错误状态和原设置恢复。
-- `npm run build` 检查 10 个 JavaScript 文件的语法以及 Manifest 和页面资源引用。生成的 ZIP 通过解压完整性检查。
-- Mozilla `web-ext lint` 10.10.0 检查解压后的成品，结果为 0 错误、0 提示、1 警告。警告来自 Firefox Android 142 才支持的数据收集声明，桌面目标保留最低版本 140。
-- 云端 Firefox ESR 153.9.0 使用隔离的临时配置成功加载成品。通过回环代理服务验证了 HTTP 路由、到 HTTPS 代理的 TLS 连接及 HTTPS 目标的 CONNECT 请求、SOCKS5 代理端解析、拒绝连接后保留 Global 且不转交给原代理、Direct 和原手动代理策略恢复。还验证了弹窗和设置页的浅色、深色样式。
-- 本地待验收包括 LibreWolf 实机、浏览器原生授权对话框、实际隐私窗口、与另一代理扩展协作、使用真实代理访问目标站点及键盘操作。云端使用测试配置授予主机与隐私访问权限。
+在设置页的 **Rules** 区域添加、编辑、搜索、复制、删除或启停规则。列表顺序就是优先级，搜索只筛选显示结果。用 **Move up** 和 **Move down** 调整其完整列表中的位置。单独保存 **Default action** 作为未命中的操作。启用的 MATCH 也会匹配任意请求，可用作显式的最后一条规则。
+
+| 匹配类型 | 匹配范围 |
+| --- | --- |
+| DOMAIN | 完整域名，支持大小写归一化、尾随点和国际化域名 |
+| DOMAIN-SUFFIX | 域名本身及其子域名，按点分隔边界匹配 |
+| DOMAIN-KEYWORD | 规范化域名中的关键词。非 ASCII 关键词先按 IDN 规则处理 |
+| IP-CIDR / IP-CIDR6 | URL 中的字面 IPv4 / IPv6，可填单个地址或 CIDR 网段。匹配期间无需 DNS 查询 |
+| MATCH | 任意可处理请求 |
+
+**DIRECT** 在该请求上覆盖浏览器代理，**PROXY** 使用规则指定的节点，**REJECT** 取消请求，**SYSTEM** 保留该请求原有的浏览器代理决策。规则模式下，规则权限或代理控制不可用时，弹窗显示浏览器策略生效。用户授予隐私窗口访问权限后，规则覆盖 Firefox 允许扩展处理的隐私请求。
+
+删除被引用的代理节点时，可将相关规则和默认操作重新绑定到其他节点，或停用相关规则。若默认也引用该节点，选择停用时会同时将默认操作恢复为 SYSTEM。无节点的停用 PROXY 规则需要重新绑定才能启用。
+
+**Rule Tester** 接受域名、字面 IP 或完整 URL，并显示规范化主机、命中的规则和优先级、最终操作及代理节点。测试使用同一规则引擎，在本地运行，不发出网络请求。测试结果显示配置中的规则选择，实际浏览器请求还受权限、浏览器限制和其他扩展影响。
+
+保留原扩展 ID。已有 v0.1.0 配置在 v0.2.0 首次读取时迁移，保留代理节点、默认节点和所选模式，并初始化空规则列表及 SYSTEM 默认操作。验证升级时请使用同一个测试配置文件，并通过 `about:debugging` 从原有解压目录重载升级后的扩展。
+
+### Phase 2 手动验收补充
+
+1. 保留浏览器的手动代理，首次启用 Rule 时拒绝全站授权，确认仍使用原策略。再次启用并授权后测试一条 DIRECT、一条 PROXY、一条 REJECT 与一条 SYSTEM。通过测试服务和代理端日志核对路径。使用 PAC 再重复 DIRECT 和 SYSTEM。
+2. 为两条规则选择不同的代理节点，验证匹配请求分别到达对应的代理。停止其中一个代理，确认失败请求未回退，同时相邻规则仍可使用其他节点。重复测试 HTTP、HTTPS 和 SOCKS5。
+3. 将重叠的两条规则调换顺序并停用首条，分别比较 Rule Tester 和新请求的结果。测试 IDN、后缀边界、IPv4 与 IPv6 CIDR、无命中和 MATCH。
+4. 刷新设置页确认顺序和状态持久化。通过节点删除对话框分别测试重新绑定和停用，检查默认操作。用键盘测试搜索、编辑、排序和删除对话框。
+5. 在扩展管理器撤回全站访问权限后验证实际策略和状态提示。在 LibreWolf 重复测试，并检查隐私窗口、冲突扩展以及亮暗主题。
+
+### Phase 2 云端验收记录
+
+- `npm test` 通过 16 项测试，包含 Phase 1 回归、配置迁移、规则顺序和引用、匹配、权限和冲突处理。
+- `npm run build` 通过 14 个 JavaScript 文件的语法检查，完成 Manifest 与资源检查。ZIP 完整性检查通过。Mozilla `web-ext lint` 10.10.0 对打包后的扩展报告 0 错误、1 条 Firefox Android 版本警告。桌面最低版本保留为 140。
+- Firefox ESR 153.9.0 在隔离配置中加载了安装包。通过回环服务验证了四种模式、Rule 中的两节点分流、HTTPS 代理 TLS 与 CONNECT、SOCKS5 远程 DNS、手动代理与 PAC 下的 DIRECT 和 SYSTEM、REJECT、代理拒绝连接后保留 Rule 且不回退、撤回全站权限后恢复浏览器策略，以及 Rule Tester 和两个页面的浅色与深色主题。
+- 本地仍需完成 LibreWolf 实机、Firefox 140、原生授权对话框、隐私窗口、与另一代理扩展的实际控制冲突，以及完整键盘流程的验收。

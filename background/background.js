@@ -1,3 +1,4 @@
+import { compileRules } from "../core/rules.js";
 import { ALL_URLS, HOST_ACCESS, canControl, isProxyFailure, proxyChain } from "../core/proxy.js";
 import { applyAction, readConfig, selectedNode, writeConfig } from "../core/storage.js";
 
@@ -6,6 +7,7 @@ const local = browser.storage.local;
 const session = browser.storage.session;
 const errorKey = "proxyIssue";
 let config;
+let engine;
 let settingsIssue;
 let pending = Promise.resolve();
 
@@ -16,10 +18,11 @@ function enqueue(operation) {
 }
 
 async function access() {
-  const [proxy, hosts, privateAllowed] = await Promise.all([
+  const [proxy, hosts, privateAllowed, blocking] = await Promise.all([
     browser.permissions.contains({ permissions: ["proxy"] }),
     browser.permissions.contains(HOST_ACCESS),
-    browser.extension.isAllowedIncognitoAccess()
+    browser.extension.isAllowedIncognitoAccess(),
+    browser.permissions.contains({ permissions: ["webRequest", "webRequestBlocking"] })
   ]);
   let level = "unavailable";
   let browserMode = null;
@@ -32,7 +35,7 @@ async function access() {
       // Keep permission and settings availability separate in the UI.
     }
   }
-  return { proxy, hosts, privateAllowed, level, browserMode };
+  return { proxy, hosts, privateAllowed, blocking, level, browserMode };
 }
 
 async function syncSettings() {
@@ -61,6 +64,8 @@ function effectiveMode(state) {
       state.browserMode === "none" && state.privateAllowed) return "direct";
   if (config.mode === "global" && state.proxy && state.hosts && canControl(state.level) &&
       !settingsIssue && selectedNode(config)) return "global";
+  if (config.mode === "rule" && state.proxy && state.hosts && state.blocking &&
+      state.level === "controllable_by_this_extension" && !settingsIssue) return "rule";
   return state.level === "controlled_by_this_extension" || settingsIssue ? "unknown" : "system";
 }
 
@@ -73,36 +78,62 @@ async function snapshot() {
 
 const ready = enqueue(async () => {
   config = await readConfig(local);
+  engine = compileRules(config);
   await syncSettings();
 });
 
-browser.proxy?.onRequest.addListener(async () => {
+async function requestPolicy(details) {
+  await ready;
+  await pending;
+  if (config.mode !== "global" && config.mode !== "rule") return null;
+  const state = await access();
+  if (details.incognito && !state.privateAllowed) return null;
+  const mode = effectiveMode(state);
+  if (mode === "global") return { action: "PROXY", node: selectedNode(config) };
+  if (mode === "rule") return engine.matchRequest(details.url);
+  return null;
+}
+
+browser.proxy?.onRequest.addListener(async (details = {}) => {
   try {
-    await ready;
-    await pending;
-    if (config.mode !== "global") return undefined;
-    const state = await access();
-    if (effectiveMode(state) !== "global") return undefined;
-    return proxyChain(selectedNode(config));
+    const policy = await requestPolicy(details);
+    if (policy?.action === "DIRECT") return null;
+    if (policy?.action === "PROXY") return proxyChain(policy.node);
+    // Firefox passes the current proxy through for an undefined result.
+    return undefined;
   } catch {
     void reportIssue("rule");
     return undefined;
   }
 }, ALL_URLS);
 
+browser.webRequest.onBeforeRequest.addListener(async details => {
+  try {
+    if ((await requestPolicy(details))?.action === "REJECT") return { cancel: true };
+  } catch {
+    void reportIssue("rule");
+    if (config?.mode === "rule") return { cancel: true };
+  }
+  return undefined;
+}, ALL_URLS, ["blocking"]);
+
 function reportIssue(kind, failure) {
   return enqueue(async () => {
     await ready;
-    const node = selectedNode(config);
-    if (config.mode !== "global" || !node || (failure && !isProxyFailure(node, failure))) return;
+    if (config.mode !== "global" && config.mode !== "rule") return;
+    if (failure) {
+      const decision = config.mode === "rule" ? engine.matchRequest(failure.url) :
+        { action: "PROXY", node: selectedNode(config) };
+      if (decision.action !== "PROXY" || !decision.node || !isProxyFailure(decision.node, failure)) return;
+    }
     const current = (await session.get(errorKey))[errorKey];
     if (current !== kind) await session.set({ [errorKey]: kind });
   }).catch(() => {});
 }
 
 browser.proxy?.onError.addListener(() => void reportIssue("rule"));
-browser.webRequest.onErrorOccurred.addListener(({ proxyInfo, error }) => {
-  if (proxyInfo) void reportIssue("connection", { proxyInfo, error });
+browser.webRequest.onErrorOccurred.addListener(({ proxyInfo, error, url }) => {
+  if (proxyInfo) void reportIssue("connection", { proxyInfo, error, url });
 }, ALL_URLS);
 
 browser.runtime.onMessage.addListener((message, sender) => {
@@ -112,9 +143,11 @@ browser.runtime.onMessage.addListener((message, sender) => {
     if (message.action !== "getState") {
       const oldNode = selectedNode(config);
       const next = applyAction(config, message, () => crypto.randomUUID());
+      const nextEngine = compileRules(next);
       await writeConfig(local, next);
       config = next;
-      if (message.action === "setMode" || selectedNode(next) !== oldNode) {
+      engine = nextEngine;
+      if (message.action === "setMode" || selectedNode(next) !== oldNode || next.mode === "rule") {
         await session.remove(errorKey);
       }
       if (message.action === "setMode") await syncSettings();

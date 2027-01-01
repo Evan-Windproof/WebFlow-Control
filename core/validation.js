@@ -1,4 +1,4 @@
-export const MODES = ["system", "direct", "global"];
+export const MODES = ["system", "direct", "global", "rule"];
 export const TYPES = ["http", "https", "socks5"];
 
 function normalizeHost(value) {

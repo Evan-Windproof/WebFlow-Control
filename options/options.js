@@ -1,3 +1,4 @@
+import { renderRuleSettings } from "./rules-ui.js";
 import { call, endpoint } from "../ui/client.js";
 
 const form = document.getElementById("editor");
@@ -38,8 +39,28 @@ function button(text, name, action) {
   return element;
 }
 
+async function deletion(node) {
+  const { config } = state;
+  const count = config.rules.filter(rule => rule.nodeId === node.id).length;
+  const usedByDefault = config.defaultAction.nodeId === node.id;
+  if (!count && !usedByDefault) return window.confirm(`Delete “${node.name}”?`) ? {} : null;
+  const dialog = document.getElementById("node-delete-dialog");
+  const select = document.getElementById("node-replacement");
+  document.getElementById("node-delete-note").textContent =
+    `“${node.name}” is used by ${count} rule(s)${usedByDefault ? " and the default action" : ""}.`;
+  select.replaceChildren(new Option(usedByDefault ? "Disable affected rules and reset default to System" :
+    "Disable affected rules", ""), ...config.nodes.filter(other => other.id !== node.id)
+    .map(other => new Option(`Rebind to ${other.name}`, other.id)));
+  dialog.returnValue = "cancel";
+  const closed = new Promise(resolve => dialog.addEventListener("close", resolve, { once: true }));
+  dialog.showModal();
+  await closed;
+  return dialog.returnValue === "delete" ? { replacementId: select.value || null } : null;
+}
+
 function render() {
   const { config } = state;
+  renderRuleSettings(config);
   nodes.disabled = busy;
   fields.disabled = busy;
   document.getElementById("empty").hidden = config.nodes.length > 0;
@@ -69,8 +90,9 @@ function render() {
     });
     edit.dataset.focus = `edit-${node.id}`;
     const remove = button("Delete", node.name, async () => {
-      if (!window.confirm(`Delete “${node.name}”?`)) return;
-      if (await update("deleteNode", { id: node.id }, "Node deleted.")) {
+      const choice = await deletion(node);
+      if (!choice) return;
+      if (await update("deleteNode", { id: node.id, ...choice }, "Node deleted.")) {
         if (editing === node.id) setEditor(null);
         inputs.name.focus();
       } else {
