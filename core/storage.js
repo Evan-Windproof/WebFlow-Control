@@ -1,43 +1,69 @@
+import { updateMappings, validateMapping } from "./hosts.js";
 import { SYSTEM_ACTION, validateAction, validateRule } from "./rules.js";
 import { MODES, validateNode } from "./validation.js";
 
 const KEY = "proxyConfig";
 
-function normalize(value) {
+export function normalize(value, strict = false) {
+  const invalid = error => { if (strict) throw error; };
   const nodes = [];
   const ids = new Set();
   for (const node of Array.isArray(value?.nodes) ? value.nodes : []) {
-    if (typeof node?.id !== "string" || !node.id || ids.has(node.id)) continue;
+    if (typeof node?.id !== "string" || !node.id || ids.has(node.id)) {
+      invalid(new Error("Duplicate or missing node ID."));
+      continue;
+    }
     try {
       nodes.push({ id: node.id, ...validateNode(node) });
       ids.add(node.id);
-    } catch {
-      // Skip malformed records without dropping other profiles.
+    } catch (error) {
+      invalid(error);
     }
   }
   const selectedId = ids.has(value?.selectedId) ? value.selectedId : null;
   const mode = MODES.includes(value?.mode) ? value.mode : "system";
-  if (value?.version != null && value.version > 2) throw new Error("This configuration requires a newer extension.");
+  if (value?.version != null && value.version > 3) throw new Error("This configuration requires a newer extension.");
+  if (strict && (!MODES.includes(value?.mode) || (value.selectedId != null && !selectedId) ||
+      (mode === "global" && !selectedId))) throw new Error("Invalid mode or selected node.");
+  const mappings = [];
+  const mappingIds = new Set();
+  const domains = new Set();
+  for (const mapping of value?.mappings ?? []) {
+    try {
+      const entry = validateMapping(mapping);
+      if (typeof mapping.id !== "string" || !mapping.id || mappingIds.has(mapping.id) || domains.has(entry.domain)) {
+        throw new Error("Duplicate or missing mapping ID or domain.");
+      }
+      if (mappings.length >= 2000) throw new Error("The mapping limit is 2,000.");
+      mappings.push({ id: mapping.id, ...entry });
+      mappingIds.add(mapping.id);
+      domains.add(entry.domain);
+    } catch (error) { invalid(error); }
+  }
   const rules = [];
   const ruleIds = new Set();
   for (const rule of Array.isArray(value?.rules) ? value.rules : []) {
-    if (typeof rule?.id !== "string" || !rule.id || ruleIds.has(rule.id)) continue;
+    if (typeof rule?.id !== "string" || !rule.id || ruleIds.has(rule.id)) {
+      invalid(new Error("Duplicate or missing rule ID."));
+      continue;
+    }
     try {
-      const normalized = rule.action === "PROXY" && !ids.has(rule.nodeId)
+      const normalized = !strict && rule.action === "PROXY" && !ids.has(rule.nodeId)
         ? { ...rule, enabled: false, nodeId: null } : rule;
-      rules.push({ id: rule.id, ...validateRule(normalized, nodes) });
+      rules.push({ id: rule.id, ...validateRule(normalized, nodes, mappings) });
       ruleIds.add(rule.id);
-    } catch {
-      // Keep valid records when an individual stored rule is malformed.
+    } catch (error) {
+      invalid(error);
     }
   }
   let defaultAction = SYSTEM_ACTION;
   try {
     if (value?.defaultAction) defaultAction = validateAction(value.defaultAction, nodes);
-  } catch {
-    // A missing proxy reference cannot execute as a default action.
+  } catch (error) {
+    invalid(error);
   }
-  return { version: 2, nodes, selectedId, mode, rules, defaultAction };
+  return { version: 3, nodes, selectedId, mode, rules, defaultAction, mappings,
+    ui: { theme: ["light", "dark"].includes(value?.ui?.theme) ? value.ui.theme : "system" } };
 }
 
 export async function readConfig(storage) {
@@ -58,6 +84,13 @@ export function selectedNode(config) {
 export function applyAction(config, message, makeId) {
   const { action, id } = message;
   switch (action) {
+    case "saveMapping":
+    case "deleteMapping":
+    case "toggleMapping":
+      return updateMappings(config, message, makeId);
+    case "setTheme":
+      if (!["system", "light", "dark"].includes(message.theme)) throw new Error("Unknown theme.");
+      return { ...config, ui: { theme: message.theme } };
     case "setMode":
       if (!MODES.includes(message.mode)) throw new Error("Unknown proxy mode.");
       if (message.mode === "global" && !selectedNode(config)) {
@@ -105,7 +138,7 @@ export function applyAction(config, message, makeId) {
     case "setDefault":
       return { ...config, defaultAction: validateAction(message.policy, config.nodes) };
     case "saveRule": {
-      const rule = validateRule(message.rule, config.nodes);
+      const rule = validateRule(message.rule, config.nodes, config.mappings);
       if (id == null) return { ...config, rules: [...config.rules, { id: makeId(), ...rule }] };
       if (!config.rules.some(entry => entry.id === id)) throw new Error("This rule no longer exists.");
       return { ...config, rules: config.rules.map(entry => entry.id === id ? { id, ...rule } : entry) };
@@ -123,7 +156,7 @@ export function applyAction(config, message, makeId) {
         ...rule, id: makeId(), name: `${rule.name.slice(0, 73)} (copy)`
       });
       if (action === "toggleRule") rules[index] = {
-        id, ...validateRule({ ...rule, enabled: !rule.enabled }, config.nodes)
+        id, ...validateRule({ ...rule, enabled: !rule.enabled }, config.nodes, config.mappings)
       };
       if (action === "moveRule") {
         if (message.offset !== -1 && message.offset !== 1) throw new Error("Invalid move.");

@@ -4,7 +4,7 @@ import { compileRules, validateRule } from "../core/rules.js";
 import { applyAction, readConfig } from "../core/storage.js";
 
 const node = { id: "a", name: "A", host: "127.0.0.1", type: "http", port: 8080 };
-const config = { version: 2, mode: "rule", nodes: [node, { ...node, id: "b" }],
+const config = { version: 3, mappings: [], ui: { theme: "system" }, mode: "rule", nodes: [node, { ...node, id: "b" }],
   selectedId: "a", rules: [], defaultAction: { action: "SYSTEM", nodeId: null } };
 const rule = (type, value, action = "DIRECT", extra = {}) => validateRule(
   { name: type, type, value, action, ...extra }, config.nodes
@@ -60,11 +60,11 @@ test("reject malformed matches and missing enabled proxy references", () => {
   assert.throws(() => rule("MATCH", "", "PROXY", { nodeId: "missing" }));
 });
 
-test("Phase 1 migration persists v2 and keeps selection and mode", async () => {
+test("Phase 1 migration persists v3 and keeps selection and mode", async () => {
   let data = { proxyConfig: { nodes: [node], selectedId: node.id, mode: "global" } };
   const storage = { get: async () => structuredClone(data), set: async next => { data = structuredClone(next); } };
   const migrated = await readConfig(storage);
-  assert.equal(migrated.version, 2);
+  assert.equal(migrated.version, 3);
   assert.equal(migrated.mode, "global");
   assert.deepEqual(migrated.nodes, [node]);
   assert.equal(migrated.selectedId, node.id);

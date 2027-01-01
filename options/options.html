@@ -14,7 +14,12 @@
       <img src="../icons/icon-32.png" alt="">
       <div><h1>WebFlow Control</h1><p class="muted">Settings</p></div>
     </header>
-    <div class="layout">
+    <nav class="settings-nav" aria-label="Settings sections">
+      <a href="#proxy-nodes">Proxy Nodes</a><a href="#rules">Rules</a>
+      <a href="#hosts">Hosts</a><a href="#tester">Rule Tester</a><a href="#logs">Network Logs</a>
+      <a href="#configuration">Configuration</a><a href="#diagnostics">Diagnostics</a>
+    </nav>
+    <div class="layout" id="proxy-nodes">
       <section class="panel" aria-labelledby="list-heading">
         <h2 id="list-heading">Proxy nodes</h2>
         <p class="muted">Global mode uses the selected node.</p>
@@ -47,7 +52,17 @@
       </section>
     </div>
     <p id="feedback" role="status"></p>
-    <section class="panel section" aria-labelledby="rules-heading">
+    <section class="panel section" aria-labelledby="connection-heading">
+      <h2 id="connection-heading">Test Connection</h2>
+      <form id="connection-test" class="default-form">
+        <label>Proxy or mapping<select name="profile" required></select></label>
+        <label>Test URL<input type="url" name="target" required placeholder="https://your-test-host.example/"></label>
+        <button type="submit">Run connection test</button>
+      </form>
+      <p class="muted">Sends one request to the URL you enter through the selected path. Requires the Helper.</p>
+      <p id="connection-result" class="test-result" role="status"></p>
+    </section>
+    <section class="panel section" id="rules" aria-labelledby="rules-heading">
       <h2 id="rules-heading">Rules</h2>
       <p class="muted">Rule mode applies the first enabled match from top to bottom.</p>
       <div class="rule-layout">
@@ -63,6 +78,7 @@
           <label>Match value<input name="value" maxlength="253"></label>
           <label>Action<select name="action"></select></label>
           <label>Proxy node<select name="nodeId"></select></label>
+          <label>Mapping<select name="mappingId"></select></label>
           <label class="check"><input type="checkbox" name="enabled" checked> Enabled</label>
           <div class="actions"><button class="primary" type="submit">Save rule</button>
             <button type="button" id="rule-cancel" hidden>Cancel edit</button></div>
@@ -75,13 +91,72 @@
       </form>
       <p id="rules-feedback" role="status"></p>
     </section>
-    <section class="panel section" aria-labelledby="tester-heading">
+    <section class="panel section" id="hosts" aria-labelledby="hosts-heading">
+      <h2 id="hosts-heading">Hosts</h2>
+      <p class="muted">Use these mappings from exact DOMAIN → MAP rules.</p>
+      <div class="rule-layout">
+        <div>
+          <label>Search mappings<input type="search" id="host-search"></label>
+          <ul id="host-list"></ul>
+        </div>
+        <form id="host-editor" class="stack">
+          <h3 id="host-form-heading">Add a mapping</h3>
+          <label>Name<input name="name" required maxlength="80"></label>
+          <label>Domain<input name="domain" required placeholder="portal.example.test"></label>
+          <label>Target IP<input name="ip" required placeholder="127.0.0.1"></label>
+          <label>Target port (optional)<input name="port" inputmode="numeric" placeholder="80 or 443 by protocol"></label>
+          <label class="check"><input name="enabled" type="checkbox" checked> Enabled</label>
+          <div class="actions"><button type="submit" class="primary">Save mapping</button><button id="host-cancel" type="button" hidden>Cancel</button></div>
+        </form>
+      </div>
+      <p id="host-result" role="status"></p>
+    </section>
+    <section class="panel section" id="tester" aria-labelledby="tester-heading">
       <h2 id="tester-heading">Rule Tester</h2>
       <form id="rule-tester" class="default-form">
         <label>Domain, IP address, or URL<input name="target" required placeholder="example.org"></label>
         <button type="submit">Test rules</button>
       </form>
       <p id="tester-result" role="status" class="test-result"></p>
+    </section>
+    <section class="panel section" id="logs" aria-labelledby="logs-heading">
+      <h2 id="logs-heading">Network Logs</h2>
+      <p class="muted">Off by default. Keeps up to 300 domain-level decisions in this browser session and excludes private windows.</p>
+      <label class="check"><input type="checkbox" id="logging-enabled"> Record requests</label>
+      <div class="default-form">
+        <label>Search logs<input type="search" id="log-query"></label>
+        <label>Action<select id="log-action"></select></label>
+        <label>Proxy node<select id="log-node"></select></label>
+      </div>
+      <div class="actions">
+        <button type="button" id="logs-refresh">Refresh</button><button type="button" id="logs-export">Export filtered logs</button><button type="button" id="logs-clear">Clear logs</button>
+      </div>
+      <p id="logs-result" role="status"></p>
+      <ul id="log-list" class="log-list"></ul>
+    </section>
+    <section class="panel section" id="configuration" aria-labelledby="configuration-heading">
+      <h2 id="configuration-heading">Configuration</h2>
+      <form id="config-import" class="default-form">
+        <label>JSON configuration<input name="file" type="file" accept=".json,application/json" required></label>
+        <label>Import method<select name="strategy"><option value="merge">Merge</option><option value="replace">Replace</option></select></label>
+        <button type="submit">Preview import</button>
+        <button type="button" id="confirm-import" disabled>Apply import</button>
+      </form>
+      <p id="config-result" class="test-result" role="status"></p>
+      <div class="default-form">
+        <button type="button" id="config-export">Export configuration</button>
+        <label>Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      </div>
+    </section>
+    <section class="panel section" id="diagnostics" aria-labelledby="diagnostics-heading">
+      <h2 id="diagnostics-heading">Diagnostics</h2>
+      <div class="actions">
+        <button type="button" data-helper="start">Start Helper</button><button type="button" data-helper="stop">Stop Helper</button>
+        <button type="button" data-helper="status">Check Helper</button>
+        <button type="button" id="run-diagnostics">Run diagnostics</button><button type="button" id="export-diagnostics">Export report</button>
+      </div>
+      <p id="helper-result" role="status"></p>
+      <dl id="diagnostic-report" class="report"></dl>
     </section>
     <dialog id="node-delete-dialog" aria-labelledby="node-delete-heading">
       <form method="dialog">

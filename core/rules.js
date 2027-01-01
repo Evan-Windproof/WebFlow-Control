@@ -24,18 +24,19 @@ const types = new Map([
 ]);
 
 export const RULE_TYPES = [...types.keys()];
-export const RULE_ACTIONS = ["DIRECT", "PROXY", "REJECT", "SYSTEM"];
+export const RULE_ACTIONS = ["DIRECT", "PROXY", "REJECT", "SYSTEM", "MAP"];
 export const SYSTEM_ACTION = { action: "SYSTEM", nodeId: null };
 
 export function validateAction(input, nodes, allowUnbound = false) {
   if (!RULE_ACTIONS.includes(input?.action)) throw new Error("Choose a rule action.");
+  if (input.action === "MAP") throw new Error("MAP requires an exact DOMAIN rule.");
   const nodeId = input.action === "PROXY" ? (input.nodeId || null) : null;
   if (input.action === "PROXY" && !(allowUnbound && nodeId === null) &&
       !nodes.some(node => node.id === nodeId)) throw new Error("Choose an existing proxy node.");
   return { action: input.action, nodeId };
 }
 
-export function validateRule(input, nodes) {
+export function validateRule(input, nodes, mappings = []) {
   const name = typeof input?.name === "string" ? input.name.trim() : "";
   if (!name || name.length > 80) throw new Error("Enter a rule name of 1–80 characters.");
   const type = types.get(input.type);
@@ -44,12 +45,18 @@ export function validateRule(input, nodes) {
   if (text.length > 253) throw new Error("The match value is too long.");
   const value = type.prepare(text);
   const enabled = input.enabled !== false;
-  return { name, type: input.type, value: value.text ?? value, enabled,
-    ...validateAction(input, nodes, !enabled) };
+  const base = { name, type: input.type, value: value.text ?? value, enabled };
+  if (input.action !== "MAP") return { ...base, ...validateAction(input, nodes, !enabled) };
+  const mapping = mappings.find(entry => entry.id === input.mappingId);
+  if (input.type !== "DOMAIN" || !mapping || mapping.domain !== value) {
+    throw new Error("Choose an existing mapping with the same exact domain.");
+  }
+  return { ...base, action: "MAP", nodeId: null, mappingId: mapping.id };
 }
 
 export function compileRules(config) {
   const nodes = new Map(config.nodes.map(node => [node.id, node]));
+  const mappings = new Map((config.mappings ?? []).map(mapping => [mapping.id, mapping]));
   const compiled = (config.rules ?? []).flatMap((rule, index) => {
     if (!rule.enabled) return [];
     const type = types.get(rule.type);
@@ -59,7 +66,8 @@ export function compileRules(config) {
     const entry = compiled.find(({ matches, value }) => matches(target, value));
     const { action, nodeId } = entry?.rule ?? config.defaultAction ?? SYSTEM_ACTION;
     return { host: target.host, rule: entry?.rule ?? null, priority: entry?.priority ?? null,
-      action, node: nodes.get(nodeId) ?? null };
+      action, node: nodes.get(nodeId) ?? null,
+      ...(action === "MAP" ? { mapping: mappings.get(entry.rule.mappingId) ?? null } : {}) };
   }
   return {
     matchRequest: url => match(requestHost(url)),

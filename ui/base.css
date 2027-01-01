@@ -1,29 +1,18 @@
 :root {
   color-scheme: light dark;
   font: 14px/1.45 system-ui, sans-serif;
-  --canvas: #f1f4f8;
-  --panel: #fff;
-  --ink: #142335;
-  --muted: #4b5d71;
-  --line: #c9d4df;
-  --accent: #135f66;
-  --highlight: #d9efee;
-  --danger: #a12636;
-  --warn: #7d4600;
+  --canvas: light-dark(#f1f4f8, #131a24);
+  --panel: light-dark(#fff, #1c2735);
+  --ink: light-dark(#142335, #edf4fa);
+  --muted: light-dark(#4b5d71, #b1c0cf);
+  --line: light-dark(#c9d4df, #435367);
+  --accent: light-dark(#135f66, #8fe1dc);
+  --highlight: light-dark(#d9efee, #203f48);
+  --danger: light-dark(#a12636, #ff9ea9);
+  --warn: light-dark(#7d4600, #ffcb83);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: #131a24;
-    --panel: #1c2735;
-    --ink: #edf4fa;
-    --muted: #b1c0cf;
-    --line: #435367;
-    --accent: #8fe1dc;
-    --highlight: #203f48;
-    --danger: #ff9ea9;
-    --warn: #ffcb83;
-  }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--canvas); color: var(--ink); }
 h1, h2, p { margin: 0; }

@@ -17,8 +17,9 @@ function options(select, choices, selected) {
 }
 
 function syncForm(form) {
-  const { type, value, action, nodeId } = form.elements;
+  const { type, value, action, nodeId, mappingId } = form.elements;
   if (type) value.disabled = type.value === "MATCH";
+  if (mappingId) mappingId.disabled = action.value !== "MAP";
   nodeId.disabled = action.value !== "PROXY";
 }
 
@@ -29,6 +30,7 @@ function setEditor(rule) {
   editor.elements.value.value = rule?.value ?? "";
   editor.elements.action.value = rule?.action ?? "SYSTEM";
   editor.elements.nodeId.value = rule?.nodeId ?? "";
+  editor.elements.mappingId.value = rule?.mappingId ?? "";
   editor.elements.enabled.checked = rule?.enabled ?? true;
   document.getElementById("rule-form-heading").textContent = rule ? "Edit rule" : "Add a rule";
   cancel.hidden = !rule;
@@ -41,7 +43,8 @@ function renderRules() {
   const query = search.value.trim().toLowerCase();
   const rows = config.rules.flatMap((rule, index) => {
     const node = config.nodes.find(node => node.id === rule.nodeId);
-    const text = [rule.name, rule.type, rule.value, rule.action, node?.name].join(" ");
+    const mapping = config.mappings.find(entry => entry.id === rule.mappingId);
+    const text = [rule.name, rule.type, rule.value, rule.action, node?.name, mapping?.name].join(" ");
     if (!text.toLowerCase().includes(query)) return [];
     const row = document.createElement("li");
     const name = document.createElement("strong");
@@ -54,7 +57,7 @@ function renderRules() {
     badge.textContent = rule.action;
     const description = document.createElement("small");
     description.textContent = [rule.enabled ? "Enabled" : "Disabled", rule.type,
-      rule.value, rule.action === "PROXY" ? node?.name ?? "No node" : ""].filter(Boolean).join(" · ");
+      rule.value, mapping?.name, rule.action === "PROXY" ? node?.name ?? "No node" : ""].filter(Boolean).join(" · ");
     meta.append(badge, description);
     const controls = document.createElement("div");
     controls.className = "actions";
@@ -94,6 +97,8 @@ export function renderRuleSettings(next) {
   config = next;
   const nodeOptions = [["", "Choose a node"], ...config.nodes.map(node => [node.id, node.name])];
   options(editor.elements.nodeId, nodeOptions, editor.elements.nodeId.value);
+  options(editor.elements.mappingId, [["", "Choose a mapping"], ...config.mappings.map(entry =>
+    [entry.id, `${entry.name} · ${entry.domain}`])], editor.elements.mappingId.value);
   options(defaults.elements.nodeId, nodeOptions, defaultChanged ? config.defaultAction.nodeId ?? "" : defaults.elements.nodeId.value);
   if (defaultChanged) defaults.elements.action.value = config.defaultAction.action;
   if (editing && !config.rules.some(rule => rule.id === editing)) setEditor(null);
@@ -121,7 +126,7 @@ async function update(action, fields) {
 
 options(editor.elements.type, RULE_TYPES.map(value => [value, value]), "DOMAIN");
 for (const form of [editor, defaults]) {
-  options(form.elements.action, RULE_ACTIONS.map(value => [value, value]), "SYSTEM");
+  options(form.elements.action, RULE_ACTIONS.filter(action => form === editor || action !== "MAP").map(value => [value, value]), "SYSTEM");
   form.addEventListener("change", () => syncForm(form));
 }
 editor.addEventListener("submit", async event => {
@@ -139,16 +144,27 @@ defaults.addEventListener("submit", event => {
 });
 cancel.addEventListener("click", () => { setEditor(null); editor.elements.name.focus(); });
 search.addEventListener("input", renderRules);
-document.getElementById("rule-tester").addEventListener("submit", event => {
+document.getElementById("rule-tester").addEventListener("submit", async event => {
   event.preventDefault();
   const output = document.getElementById("tester-result");
   try {
     if (!config) throw new Error("Rules are unavailable.");
-    const result = compileRules(config).test(event.currentTarget.elements.target.value);
+    const target = event.currentTarget.elements.target.value;
+    const state = await call("getState");
+    const result = compileRules(state.config).test(target);
+    const fallbackPort = /^(https|wss):/i.test(target) ? 443 : 80;
+    const route = result.mapping ? [
+      `Mapping: ${result.mapping.name}`,
+      `Target IP: ${result.mapping.ip}`,
+      `Target port: ${result.mapping.port ?? (target.includes("://") ? fallbackPort : "80 HTTP / 443 HTTPS")}`,
+      `Helper: ${state.helper.running ? "Running" : "Stopped"} · ${state.helper.synchronized ? "Synced" : "Unsynced"}`,
+      `Path: ${result.mapping.enabled && state.helper.running && state.helper.synchronized
+        ? "Local Helper → mapped IP" : "Blocked while mapping or Helper is unavailable"}`
+    ] : [];
     output.textContent = [
       `Normalized target: ${result.host}`,
       result.rule ? `Rule: ${result.rule.name} · Priority ${result.priority}` : "Matched the default action.",
-      `Action: ${result.action}${result.node ? ` · ${result.node.name}` : ""}`
+      `Action: ${result.action}${result.node ? ` · ${result.node.name}` : ""}`, ...route
     ].join("\n");
     output.classList.remove("error");
   } catch (error) {

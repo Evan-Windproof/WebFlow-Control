@@ -9,5 +9,5 @@ export function endpoint(node) {
 export async function call(action, fields = {}) {
   const reply = await browser.runtime.sendMessage({ action, ...fields });
   if (!reply?.ok) throw new Error(reply?.error || "The extension background is unavailable.");
-  return reply.state;
+  return reply.state ?? reply.data;
 }

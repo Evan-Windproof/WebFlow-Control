@@ -15,6 +15,10 @@ for (const path of [...pages, ...manifest.background.scripts,
 for (const page of pages) {
   const html = readFileSync(page, "utf8");
   for (const [, asset] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    if (asset.startsWith("#")) {
+      assert.ok(html.includes(`id="${asset.slice(1)}"`), `Missing page anchor: ${asset}`);
+      continue;
+    }
     assert.ok(existsSync(join(page.split("/")[0], asset)), `Missing page resource: ${asset}`);
   }
 }

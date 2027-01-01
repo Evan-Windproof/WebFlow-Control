@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WebFlow Control",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Manage browser proxy profiles and switch between System, Direct, and Global.",
   "browser_specific_settings": {
     "gecko": {
@@ -11,6 +11,7 @@
     }
   },
   "permissions": ["storage", "proxy", "webRequest", "webRequestBlocking"],
+  "optional_permissions": ["nativeMessaging"],
   "optional_host_permissions": ["<all_urls>"],
   "background": { "scripts": ["background/background.js"], "type": "module" },
   "action": {

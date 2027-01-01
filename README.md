@@ -1,12 +1,12 @@
 # WebFlow Control
 
-面向 Firefox 和 LibreWolf 的本地代理管理扩展。v0.2.0 Beta 使用 Manifest V3、原生 JavaScript、HTML 和 CSS，运行时无第三方依赖。界面使用英文，随浏览器或系统切换浅色和深色主题。
+面向 Firefox 和 LibreWolf 的本地代理管理扩展。v0.3.0 使用 Manifest V3、原生 JavaScript、HTML 和 CSS，运行时无第三方依赖。界面使用英文，随浏览器或系统切换浅色和深色主题。
 
 ## 临时安装
 
 要求桌面版 Firefox 或 LibreWolf 140 及以上。Firefox ESR 140 可以加载扩展。LibreWolf 的隐私配置或管理员策略可能限制代理设置及隐私窗口授权。
 
-1. 取得发行测试包 `dist/webflow-control-0.2.0.zip`，或按下方命令从源代码打包。
+1. 取得发行测试包 `dist/webflow-control-0.3.0.zip`，或按下方命令从源代码打包。
 2. 在 **Firefox 或 LibreWolf** 的地址栏打开 `about:debugging#/runtime/this-firefox`。
 3. 选择 **Load Temporary Add-on…**，选择 ZIP 文件。也可解压后选择其中的 `manifest.json`。
 4. 从工具栏的扩展菜单打开 **WebFlow Control**。可将它固定到工具栏，再从弹出界面打开 **Open settings**。
@@ -36,15 +36,15 @@ HTTP 节点通过明文连接到代理，HTTPS 节点通过 TLS 连接到代理�
 ```sh
 npm test
 npm run build
-unzip -t dist/webflow-control-0.2.0.zip
+unzip -t dist/webflow-control-0.3.0.zip
 ```
 
 可使用 Mozilla 的 `web-ext` 进一步检查打包后的扩展。使用一个新的解压目录。
 
 ```sh
-mkdir -p dist/lint-source-0.2.0
-unzip -o dist/webflow-control-0.2.0.zip -d dist/lint-source-0.2.0
-npx --yes web-ext@10.10.0 lint --source-dir dist/lint-source-0.2.0
+mkdir -p dist/lint-source-0.3.0
+unzip -o dist/webflow-control-0.3.0.zip -d dist/lint-source-0.3.0
+npx --yes web-ext@10.10.0 lint --source-dir dist/lint-source-0.3.0
 ```
 
 ## Firefox / LibreWolf 手动验收
@@ -81,7 +81,7 @@ npx --yes web-ext@10.10.0 lint --source-dir dist/lint-source-0.2.0
 
 **Rule Tester** 接受域名、字面 IP 或完整 URL，并显示规范化主机、命中的规则和优先级、最终操作及代理节点。测试使用同一规则引擎，在本地运行，不发出网络请求。测试结果显示配置中的规则选择，实际浏览器请求还受权限、浏览器限制和其他扩展影响。
 
-保留原扩展 ID。已有 v0.1.0 配置在 v0.2.0 首次读取时迁移，保留代理节点、默认节点和所选模式，并初始化空规则列表及 SYSTEM 默认操作。验证升级时请使用同一个测试配置文件，并通过 `about:debugging` 从原有解压目录重载升级后的扩展。
+保留原扩展 ID。已有 v0.1.0 和 v0.2.0 配置在 v0.3.0 首次读取时迁移至配置版本 3，保留节点、规则、顺序、默认操作和模式。v0.1.0 的空规则和 SYSTEM 默认操作会自动初始化。验证升级时请使用同一个测试配置文件，并通过 `about:debugging` 从原有解压目录重载升级后的扩展。
 
 ### Phase 2 手动验收补充
 
@@ -97,3 +97,57 @@ npx --yes web-ext@10.10.0 lint --source-dir dist/lint-source-0.2.0
 - `npm run build` 通过 14 个 JavaScript 文件的语法检查，完成 Manifest 与资源检查。ZIP 完整性检查通过。Mozilla `web-ext lint` 10.10.0 对打包后的扩展报告 0 错误、1 条 Firefox Android 版本警告。桌面最低版本保留为 140。
 - Firefox ESR 153.9.0 在隔离配置中加载了安装包。通过回环服务验证了四种模式、Rule 中的两节点分流、HTTPS 代理 TLS 与 CONNECT、SOCKS5 远程 DNS、手动代理与 PAC 下的 DIRECT 和 SYSTEM、REJECT、代理拒绝连接后保留 Rule 且不回退、撤回全站权限后恢复浏览器策略，以及 Rule Tester 和两个页面的浅色与深色主题。
 - 本地仍需完成 LibreWolf 实机、Firefox 140、原生授权对话框、隐私窗口、与另一代理扩展的实际控制冲突，以及完整键盘流程的验收。
+
+## Phase 3 · Hosts 与 WebFlow Helper
+
+扩展可独立使用原有四种模式和非 MAP 规则。使用 **MAP** 或 **Test Connection** 时，需在运行浏览器的同一台 Linux 机器安装 WebFlow Helper。
+
+### Linux 安装、更新和卸载
+
+Arch Linux 与常见 Linux 发行版均可从仓库构建。需要 Go 1.24+、Python 3 和常见 shell 工具。以下命令以 Linux x86-64 为例。
+
+```sh
+scripts/build-helper.sh
+helper/native-messaging/install.sh install both dist/webflow-helper-linux-amd64
+```
+
+可用 `firefox` 或 `librewolf` 代替 `both`。已有受信任的预编译程序时，可直接将其路径传给安装脚本。ARM64 可用 `GOARCH=arm64 scripts/build-helper.sh` 生成对应程序。更新时将 `install` 改为 `update`，然后在扩展中停止 Helper 并重载扩展，再启动新的进程。卸载命令如下。
+
+```sh
+helper/native-messaging/install.sh uninstall both
+```
+
+二进制安装在 `~/.local/share/webflow-control`，Host 清单位于 Firefox 的 `~/.mozilla/native-messaging-hosts` 和 LibreWolf 的 `~/.librewolf/native-messaging-hosts`，只授权扩展 ID `webflow-control@evan-windproof`。采用特殊沙盒、安装渠道或不同系统配置目录的浏览器可能需要按其打包文档调整 Native Messaging 清单位置和可执行文件访问权限。
+
+### 映射工作方式
+
+1. 在 **Hosts** 添加映射。填写域名和 IPv4 或 IPv6 字面地址，必要时指定目标端口。端口留空时 HTTP 用 80，HTTPS 用 443。
+2. 在 **Rules** 创建同域名的 DOMAIN → MAP 规则，选择映射并检查优先级。在弹窗切换至 Rule，并按需授予全站访问。
+3. 在 **Diagnostics** 选择 **Start Helper** 并授予 Native Messaging 权限。Helper 启动并确认同步后，用 HTTP(S) 打开该域名。
+4. 用 **Rule Tester** 查看最终路径。停用映射或停止 Helper 后，命中 MAP 的请求应被取消或显示代理错误。
+
+Helper 监听随机 IPv4 回环端口，使用每次启动新生成的本地代理凭据，仅允许同步清单内的已启用域名。HTTP 保留原 Host。HTTPS 使用 CONNECT 隧道，浏览器继续验证原始域名证书。目标服务需要出示浏览器信任且涵盖原始域名的证书。Helper 不安装证书，也不解密 TLS。更改映射前先解绑引用它的规则；停用映射保留引用并阻断匹配请求。
+
+### 连接测试、日志与备份
+
+- **Test Connection** 通过 Helper 对明确输入的 HTTP(S) URL 发起一次请求。HTTP、HTTPS 和 SOCKS5 节点使用各自的协议，SOCKS5 由代理解析目标域名。测试不跟随重定向，输出连接结果、HTTP 状态、耗时和时间。Helper 使用系统信任库，而浏览器使用自身配置。二者的证书信任结果可能不同。
+- **Network Logs** 默认关闭，开启后在浏览器会话存储保留最近 300 条可观测请求决策，不记录隐私窗口、完整 URL、查询串、请求头或内容。关闭收集会保留已有条目，随后可手动清空。完成和失败状态来自浏览器事件。某些请求只能看到决策。可按操作、代理节点和文本筛选并主动导出。
+- **Configuration** 导出带版本的 JSON。导入先验证格式与引用，再预览。Merge 保留当前模式、默认操作和主题，去重并把新增规则追加到现有顺序末尾，同域名但目标不同的映射须手动处理。Replace 导入所选文件中的设置。Helper 凭据、启动偏好、日志和诊断不进入配置文件。
+- **Diagnostics** 显示权限、控制状态、Helper 连接及同步、数量和错误类别。导出的报告不包含节点地址、域名、测试 URL 或凭据。
+
+### Phase 3 验收补充
+
+1. 在各浏览器临时加载 v0.3.0，并检查旧配置迁移。未安装或停止 Helper 时，非 MAP 规则仍应工作。
+2. 在本地启用 HTTP 与 HTTPS 测试服务，分别添加 IPv4、IPv6 映射。通过浏览器地址栏、目标服务器日志和 Rule Tester 核对域名、Host、目标端口及 TLS SNI。受信任且域名匹配的证书应通过校验；不匹配或不受信任的证书应失败。
+3. 在启用 MAP 的情况下停止 Helper、停用映射、断开目标服务并修改映射，检查状态和请求路径。验证未映射域名不会经 Helper 转发。
+4. 分别通过 HTTP、HTTPS、SOCKS5 节点和 MAP 运行用户指定目标测试。验证成功、超时和目标不可达提示。
+5. 验证日志默认关闭、启停、过滤、清空和导出，并检查隐私窗口不入日志。导出配置后分别预览 Merge、Replace 与损坏的 JSON，核对原有状态与引用。检查诊断导出及键盘导航。
+
+Go 检查在 `helper/` 运行 `go test ./...` 和 `go vet ./...`。从仓库根目录运行 `scripts/build-helper.sh` 构建 Linux Helper。
+
+### Phase 3 云端验收记录
+
+- `npm test` 21 项通过。构建检查 21 个 JavaScript 文件及 Manifest、页面资源和导航锚点，ZIP 完整性通过。Mozilla `web-ext lint` 为 0 错误、1 条 Firefox Android 版本警告。桌面最低版本保持 140。
+- Go 6 项测试通过，覆盖消息格式、授权和转发范围、并发 HTTP 与原 Host、IPv6、CONNECT 与证书校验、连接测试超时。通过 `go vet ./...` 和 Linux amd64 构建。
+- Firefox ESR 153.9.0 通过临时配置与回环服务验证了 Native Messaging 映射同步、HTTP Host 保留、HTTPS CONNECT 与受信证书验证、Helper 停止后阻断 MAP、日志域名粒度，及 HTTP、HTTPS、SOCKS5、MAP 四类连接测试。回归覆盖四种模式、手动代理与 PAC、REJECT、权限撤回和深浅主题。
+- LibreWolf、Firefox 140、各发行版的用户级 Host 安装路径、真实授权弹窗及完整键盘流程需本地验收。云端 Native Messaging 使用隔离的 Host 清单路径。

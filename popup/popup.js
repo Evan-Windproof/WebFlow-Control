@@ -14,7 +14,12 @@ function showError(message = "") {
 }
 
 function render() {
-  const { config, access, effective, settingsIssue, issue } = state;
+  const { config, access, effective, settingsIssue, issue, helper, logging } = state;
+  document.documentElement.dataset.theme = config.ui.theme;
+  const enabled = config.rules.filter(item => item.enabled).length;
+  const mappings = config.mappings.filter(item => item.enabled).length;
+  document.getElementById("features").textContent =
+    `${enabled} rules · ${mappings} mappings · Helper ${helper.running ? "running" : helper.connection} · Logs ${logging ? "on" : "off"}`;
   const node = config.nodes.find(entry => entry.id === config.selectedId);
   let detailText = "";
   if (settingsIssue) detailText = settingsIssue;
@@ -28,6 +33,8 @@ function render() {
     detailText = "Select the mode and grant access to all sites.";
   } else if (config.mode === "global" && !node) detailText = "Select a node in Settings.";
   else if (config.mode === "rule" && !access.blocking) detailText = "Request blocking permission is unavailable.";
+  else if (issue === "mapping_unavailable") detailText = "A mapped request was blocked because its mapping or Helper is unavailable.";
+  else if (issue === "mapping_connection") detailText = "A request through the mapping Helper failed.";
   else if (issue === "rule") detailText = "Firefox reported a proxy routing error.";
   else if (issue === "connection") detailText = "A request through this proxy failed. Select the mode again to retry and clear this status.";
   else if (effective !== config.mode) detailText = "Select the mode again to request control.";

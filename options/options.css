@@ -40,3 +40,15 @@ h3 { margin: 0; font-size: 1rem; }
 dialog { width: min(420px, calc(100% - 2rem)); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; }
 dialog::backdrop { background: #0007; }
 @media (max-width: 680px) { .rule-layout { grid-template-columns: 1fr; } }
+.settings-nav { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 1rem; padding: .55rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--panel); }
+.settings-nav a { color: var(--accent); padding: .3rem .5rem; font-weight: 650; border-radius: .35rem; }
+.settings-nav a:hover { background: var(--highlight); }
+section[id], .layout[id] { scroll-margin-top: 9rem; }
+.stack { display: grid; gap: .65rem; }
+.action-label[data-action="MAP"] { color: light-dark(#683990, #e3baff); }
+.log-list { max-height: 24rem; overflow: auto; }
+.log-list li { display: block; overflow-wrap: anywhere; }
+.report { display: grid; grid-template-columns: minmax(8rem, 1fr) 1fr; gap: .35rem .7rem; }
+.report dt { color: var(--muted); }
+.report dd { margin: 0; overflow-wrap: anywhere; }
+#host-list span { overflow-wrap: anywhere; }

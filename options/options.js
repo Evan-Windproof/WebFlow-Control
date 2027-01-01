@@ -1,3 +1,4 @@
+import { renderTools } from "./phase3-ui.js";
 import { renderRuleSettings } from "./rules-ui.js";
 import { call, endpoint } from "../ui/client.js";
 
@@ -61,6 +62,7 @@ async function deletion(node) {
 function render() {
   const { config } = state;
   renderRuleSettings(config);
+  renderTools(state);
   nodes.disabled = busy;
   fields.disabled = busy;
   document.getElementById("empty").hidden = config.nodes.length > 0;
